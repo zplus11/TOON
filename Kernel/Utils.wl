@@ -43,8 +43,24 @@ primitiveQ[value_] :=
 	] || RealValuedNumberQ[value]
 
 
+arrayQ = ListQ;
+
+
+objectQ = AssociationQ;
+
+
+arrayPrimitivesQ[l_List] := AllTrue[l, primitiveQ]
+arrayPrimitivesQ[_] := False
+
+arrayArraysQ[l_List] := AllTrue[l, arrayQ]
+arrayArraysQ[_] := False
+
+arrayObjectsQ[l_List] := AllTrue[l, objectQ]
+arrayObjectsQ[_] := False
+
+
 (* ::Text:: *)
-(*Validation*)
+(*Validation:*)
 
 
 validUnquotedKeyQ[key_String] :=
@@ -76,7 +92,7 @@ safeUnquotedQ[_, ___] := False
 
 
 (* ::Text:: *)
-(*Formatting*)
+(*Encoding strings:*)
 
 
 escapeString[str_] :=
@@ -88,6 +104,56 @@ escapeString[str_] :=
 		 carriageReturn -> backslash <> "r",
 		 tab -> backslash <> "t"}
 	] <> doubleQuote
+
+
+(* ::Text:: *)
+(*Objects:*)
+
+
+encodeKey[key_] :=
+	If[validUnquotedKeyQ @ key,
+		key,
+		escapeString @ key]
+
+
+encodeKeyValuePair[key_, value_, opts_, i_] :=
+	If[primitiveQ[value],
+		sowLine[
+			encodeKey[key] <> ": " <> encodePrimitive[value, opts],
+			i
+		],
+		encodeValue[value, opts, i, key]]
+
+
+(* ::Text:: *)
+(*Arrays:*)
+
+
+encodeArrayContent[arr_, opts_, depth_] :=
+	Module[
+		{},
+		
+		Which[
+			arrayArraysQ[arr],
+				Scan[If[
+						AllTrue[#, primitiveQ], 
+							sowLine[listItemMarker <> "[" <> ToString@Length[#] <>
+								"]: " <> StringRiffle[encodePrimitive[#, opts] & /@ #, ","], depth],
+						encodeValue[#, opts, depth, None]] &,
+					arr],
+			arrayObjects[arr],
+				Scan[encodeObjectAsListItem[#, opts, depth] &,
+					arr],
+			True,
+				Scan[
+					Which[
+						primitiveQ[#],
+							sowLine[listItemMarker <> encodePrimitive[#, opts], depth],
+						objectQ[#],
+							encodeObjectAsListItem[#, opts, depth],
+						arrayQ[#],
+							encodeValue[#, opts, depth, None]] &,
+					arr]]]
 
 
 (* ::Section:: *)
