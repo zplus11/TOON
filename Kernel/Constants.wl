@@ -26,7 +26,7 @@ listItemPrefix = "- ";
 comma = ",";
 colon = ":";
 space = " ";
-stroke = "|";
+pipe = "|";
 
 
 (* ::Text:: *)
@@ -65,7 +65,7 @@ tab = "\t";
 
 delimiters = <|"comma" -> comma,
                 "tab" -> tab,
-                "stroke" -> stroke|>;
+                "pipe" -> pipe|>;
 defaultDelimiter = delimiters["comma"];
 
 

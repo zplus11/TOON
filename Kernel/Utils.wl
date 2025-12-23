@@ -25,6 +25,7 @@ normalise[value_] :=
 		BooleanQ[value] || IntegerQ[value] || StringQ[value], value,
 		MatchQ[value, 0. | -0.], 0,
 		MatchQ[value, _Real], If[2 value === value, Null, value],
+		MatchQ[value, _Complex], value,
 		DateObjectQ[value], DateString[value, "ISODateTime"],
 		ListQ[value], normalise /@ value,
 		AssociationQ[value], Association @
@@ -32,14 +33,15 @@ normalise[value_] :=
 				#1 -> normalise[#2] &,
 				value
 			],
-		True, Null
+		True, Message[ToTOON::unsupp, value, Head @ value]; Null
 	]
 
 
 primitiveQ[value_] :=
 	MatchQ[
 		value,
-		Null | _Integer | True | False | _String
+		Null | True | False | _String |
+		_Integer | _Rational | _Complex
 	] || RealValuedNumberQ[value]
 
 
@@ -80,6 +82,8 @@ safeUnquotedQ[value_String, delimiter_: defaultDelimiter] :=
 			Throw[False]
 		];
 		If[StringContainsQ[value, {":", "\"", "\\"}], Throw[False]];
+		If[StringMatchQ[value, ___ ~~ RegularExpression["[+-]?(\\d+\\.?\\d*|\\.\\d+)([eE][+-]?\\d+)?"]
+			~~ ___], Throw[False]];
 		If[StringMatchQ[value, ___ ~~ RegularExpression["[\\[\\]{}]"] ~~ ___],
 			Throw[False]];
 		If[StringMatchQ[value, ___ ~~ RegularExpression["[\\n\\r\\t]"] ~~ ___],
@@ -129,31 +133,57 @@ encodeKeyValuePair[key_, value_, opts_, i_] :=
 (*Arrays:*)
 
 
+encodeHeader[key_, n_] :=
+	If[key === None,
+		"[" <> ToString@n <> "]:",
+		encodeKey[key] <> "[" <> ToString@n <> "]:"]
+
+
 encodeArrayContent[arr_, opts_, depth_] :=
 	Module[
-		{},
+		{delimiter = Lookup[opts, "Delimiter", defaultDelimiter]},
 		
 		Which[
 			arrayArraysQ[arr],
 				Scan[If[
 						AllTrue[#, primitiveQ], 
-							sowLine[listItemMarker <> "[" <> ToString@Length[#] <>
-								"]: " <> StringRiffle[encodePrimitive[#, opts] & /@ #, ","], depth],
+							sowLine[listItemPrefix <> "[" <> ToString@Length[#] <>
+								"]: " <> StringRiffle[encodePrimitive[#, opts] & /@ #, delimiter], depth],
 						encodeValue[#, opts, depth, None]] &,
 					arr],
-			arrayObjects[arr],
+			arrayObjectsQ[arr],
 				Scan[encodeObjectAsListItem[#, opts, depth] &,
 					arr],
 			True,
 				Scan[
 					Which[
 						primitiveQ[#],
-							sowLine[listItemMarker <> encodePrimitive[#, opts], depth],
+							sowLine[listItemPrefix <> encodePrimitive[#, opts], depth],
 						objectQ[#],
 							encodeObjectAsListItem[#, opts, depth],
 						arrayQ[#],
 							encodeValue[#, opts, depth, None]] &,
 					arr]]]
+
+
+detectTabularHeader[arr_, delimiter_] :=
+	Module[
+		{firstKeys, firstKeySet},
+		
+		If[Length[arr] < 2, Return[None]];
+		If[arr === {}, Return[None]];
+		firstKeys = Keys @ First[arr] // Sort;
+		
+		Do[
+			If[Sort@Keys[obj] =!= firstKeys, Return[None]];
+			If[!AllTrue[Values[obj], primitiveQ], Return[None]],
+			{obj, Rest @ arr}];
+		
+		firstKeys]
+
+
+tabularArrayQ[arr_, delimiter_] :=
+	detectTabularHeader[arr, delimiter] =!= None
 
 
 (* ::Section:: *)
