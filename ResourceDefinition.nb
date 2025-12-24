@@ -346,7 +346,18 @@ text that users will see when visiting the main landing page of your paclet.",
  CellTags->{"Basic Description", "LongDescription", "TemplateCellGroup"},
  CellID->97826971,ExpressionUUID->"a6a6a983-d62a-8c4d-a655-3723bf86e3f3"],
 
-Cell["A paragraph that describes your paclet in more detail.", "Text",
+Cell["\<\
+TOON paclet is a spec-faithful implementation of the TOON data format for \
+Mathematica. The paclet provides a feature-complete encoder that converts \
+Wolfram expressions into a compact, human-readable TOON representation (and \
+vice-versa), supporting primitives, strings with correct escaping, nested \
+lists, associations, datasets, and automatic tabular encoding for uniform \
+arrays of objects. It includes deterministic normalisation (e.g. numeric \
+canonicalisation, handling of unsupported heads, and date conversion), strict \
+tabular detection aligned with the TOON format specification, and \
+configurable formatting options such as indentation, delimiters, and folding.\
+\>", "Text",
+ CellChangeTimes->{{3.975580115570532*^9, 3.975580200832613*^9}},
  CellTags->"DefaultContent",
  CellID->312061637,ExpressionUUID->"c562da52-4aec-e045-8825-248a8a13fa33"]
 }, Open  ]],

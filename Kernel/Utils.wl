@@ -28,6 +28,8 @@ normalise[value_] :=
 		MatchQ[value, _Complex], value,
 		DateObjectQ[value], DateString[value, "ISODateTime"],
 		ListQ[value], normalise /@ value,
+		(* datasets -> list of associations *)
+		MatchQ[value, _Dataset], Normal @ value,
 		AssociationQ[value], Association @
 			KeyValueMap[
 				#1 -> normalise[#2] &,
@@ -174,16 +176,31 @@ detectTabularHeader[arr_, delimiter_] :=
 		If[arr === {}, Return[None]];
 		firstKeys = Keys @ First[arr] // Sort;
 		
-		Do[
-			If[Sort@Keys[obj] =!= firstKeys, Return[None]];
-			If[!AllTrue[Values[obj], primitiveQ], Return[None]],
+		Catch[Do[
+			If[Sort@Keys[obj] =!= firstKeys, Throw[None]];
+			If[!AllTrue[Values[obj], primitiveQ], Throw[None]],
 			{obj, Rest @ arr}];
-		
-		firstKeys]
+		Throw[firstKeys]]]
 
 
 tabularArrayQ[arr_, delimiter_] :=
 	detectTabularHeader[arr, delimiter] =!= None
+
+
+formatHeader[key_, length_, fields_, delimiter_] :=
+	Module[
+		{fieldsStr = "", lengthStr},
+		
+		If[fields =!= None && fields =!= {},
+			fieldsStr = "{" <> StringRiffle[encodeKey /@ fields, delimiter] <> "}"];
+		
+		If[delimiter =!= defaultDelimiter,
+			lengthStr = "[" <> ToString[length] <> delimiter <> "]",
+			lengthStr = "[" <> ToString[length] <> "]"];
+
+		If[key =!= None,
+			encodeKey[key] <> lengthStr <> fieldsStr <> ":",
+			lengthStr <> fieldsStr <> ":"]]
 
 
 (* ::Section:: *)

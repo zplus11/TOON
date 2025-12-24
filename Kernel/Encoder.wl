@@ -97,7 +97,8 @@ encodeValue[expr_?objectQ, opts_, i_, key_] :=
 
 encodeValue[expr_?arrayQ, opts_, i_, key_] :=
 	Module[
-		{n = Length[expr], next = If[key === None, i, i + 1]},
+		{n = Length[expr], next = If[key === None, i, i + 1],
+		 delimiter = Lookup[opts, "Delimiter", defaultDelimiter]},
 		
 		If[n == 0,
 			sowLine[If[key === None, "[0]:", encodeKey[key] <> "[0]:"], i];
@@ -109,7 +110,11 @@ encodeValue[expr_?arrayQ, opts_, i_, key_] :=
 			arrayArraysQ[expr],
 				encodeArrayArrays[expr, opts, i, key],
 			arrayObjectsQ[expr],
-				encodeArrayObjects[expr, opts, i, key],
+				With[
+					{fields = detectTabularHeader[expr, delimiter]},
+					If[fields =!= None,
+						encodeArrayObjects[expr, fields, opts, i, key],
+						encodeMixedArray[expr, opts, i, key]]],
 			True, (* this will further classify *)
 				encodeMixedArray[expr, opts, i, key]]]
 
@@ -150,29 +155,17 @@ encodeArrayArrays[arr_, opts_, i_, key_] :=
 		arr]]
 
 
-encodeArrayObjects[arr_, opts_, i_, key_] :=
+encodeArrayObjects[arr_, fields_, opts_, i_, key_] :=
 	Module[
-		{fields, header, delimiter},
+		{delimiter, header},
 		
 		delimiter = Lookup[opts, "Delimiter", defaultDelimiter];
-		fields = detectTabularHeader[arr, delimiter];
-		
-		If[fields === None, (* unequal headers *)
-			Return @ encodeMixedArray[arr, opts, i, key]];
-		
-		(* build header *)
-		header = If[key === None,
-			"[" <> ToString @ Length[arr] <> "]{" <> StringRiffle[fields, delimiter] <> "}:",
-			encodeKey[key] <> "[" <> ToString @ Length[arr] <> "]{" <>
-			StringRiffle[fields, delimiter] <> "}:"];
+		header = formatHeader[key, Length[arr], fields, delimiter];
 		sowLine[header, i];
 		
-		(* build rows *)
 		Scan[sowLine[StringRiffle[
 					encodePrimitive[#, opts] & /@ Lookup[#, fields],
-						delimiter],
-				i + 1] &,
-			arr]]
+				delimiter], i + 1] &, arr]]
 
 
 encodeMixedArray[arr_, opts_, i_, key_] :=
