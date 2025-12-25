@@ -1,0 +1,124 @@
+<|
+    "Files"
+    ->
+    {
+        <|
+            "File"
+            ->
+            File[
+                "Kernel\\Constants.wl"
+            ]
+            ,
+            "Hash"
+            ->
+            "9c6bab7780d27a729549c112a421e0839736586c73181f75ef07acc09edf43ff"
+                
+        |>
+        ,
+        <|
+            "File"
+            ->
+            File[
+                "Kernel\\Decoder.wl"
+            ]
+            ,
+            "Hash"
+            ->
+            "a681da016c45e3646ae969cfd801775c44d39854da7012b8ccd0d10d1c2e5060"
+                
+        |>
+        ,
+        <|
+            "File"
+            ->
+            File[
+                "Kernel\\Encoder.wl"
+            ]
+            ,
+            "Hash"
+            ->
+            "64f8bf7598b15cc97b6c094e06ed6f7ce211f09557c2eb15d7a7291bc6a95492"
+                
+        |>
+        ,
+        <|
+            "File"
+            ->
+            File[
+                "Kernel\\Init.wl"
+            ]
+            ,
+            "Hash"
+            ->
+            "e2736edd1294361921edbd638f0eda638b23dde182bd3198e7439a3f25e72fce"
+                
+        |>
+        ,
+        <|
+            "File"
+            ->
+            File[
+                "Kernel\\TOON.wl"
+            ]
+            ,
+            "Hash"
+            ->
+            "f55bc32ae930836a21878a48bda9b755c57a1557976a96a45ad2098a0aa3899d"
+                
+        |>
+        ,
+        <|
+            "File"
+            ->
+            File[
+                "Kernel\\Utils.wl"
+            ]
+            ,
+            "Hash"
+            ->
+            "cac42d725ce72f20c4ace59db50e5899e8372f57e608f14aa90ee3432f15716c"
+                
+        |>
+        ,
+        <|
+            "File"
+            ->
+            File[
+                "Documentation\\English\\Guides\\TOON.nb"
+            ]
+            ,
+            "Hash"
+            ->
+            "b04e08226271f562e7f7f29b44ea603ea6e7efdd00cbabd99bcbd4c40b39d01d"
+                
+        |>
+        ,
+        <|
+            "File"
+            ->
+            File[
+                "Documentation\\English\\ReferencePages\\Symbols\\FromTOON.nb"
+                    
+            ]
+            ,
+            "Hash"
+            ->
+            "2128a3e420d3220b363e8303f609f07bdd18e31c3822578fecea55cf810b8027"
+                
+        |>
+        ,
+        <|
+            "File"
+            ->
+            File[
+                "Documentation\\English\\ReferencePages\\Symbols\\ToTOON.nb"
+                    
+            ]
+            ,
+            "Hash"
+            ->
+            "b4db0ac0be80be423026e430df6c7f1ce82648f13929b5fbf9d9c597845b4afc"
+                
+        |>
+    }
+|>

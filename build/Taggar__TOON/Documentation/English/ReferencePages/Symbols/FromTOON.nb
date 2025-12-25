@@ -1,0 +1,294 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 14.3' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[     10872,        285]
+NotebookOptionsPosition[      8170,        226]
+NotebookOutlinePosition[      9933,        271]
+CellTagsIndexPosition[      9849,        266]
+WindowTitle->FromTOON
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell[BoxData[GridBox[{
+   {GridBox[{
+      {
+       ItemBox[Cell[BoxData[
+         RowBox[{
+          TemplateBox[{12},
+           "Spacer1"], Cell["TAGGAR/ T O O N SYMBOL", "PacletNameCell",
+           TextAlignment->Center,ExpressionUUID->
+           "4d677cbe-fa67-2740-9b7e-ae97df3d1e32"], 
+          TemplateBox[{8},
+           "Spacer1"]}]],
+         TextAlignment->Center,ExpressionUUID->
+         "fc6919e8-7bd6-0042-93bf-f11ded8acebf"],
+        Background->LightDarkSwitched[
+          RGBColor[0.490196, 0.576471, 0.690196]],
+        ItemSize->Full], ""}
+     },
+     GridBoxAlignment->{"Rows" -> {{Center}}},
+     GridBoxItemSize->{"Columns" -> {Full, 
+         Scaled[0.02]}, "Rows" -> {{2.5}}}], Cell[TextData[{
+     Cell[BoxData[
+      TagBox[
+       ActionMenuBox[
+        FrameBox[Cell[TextData[{
+          "Related Guides",
+          " ",
+          Cell[BoxData[
+           GraphicsBox[
+            {GrayLevel[0.66667], Thickness[0.13], 
+             LineBox[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]},
+            AspectRatio->1,
+            ImageSize->20,
+            PlotRange->{{-3, 4}, {-1, 1}}]],ExpressionUUID->
+           "1ac9f6c9-2220-8746-a86c-7e2629771144"]
+         }],ExpressionUUID->"0e7a88ff-64c1-134c-9423-15a808f9c5ea"],
+         StripOnInput->False],{
+        "\"TOON\"" :> 
+         Documentation`HelpLookup["paclet:Taggar/TOON/guide/TOON"]},
+        Appearance->None,
+        MenuAppearance->Automatic,
+        MenuStyle->"MoreAbout"],
+       MouseAppearanceTag["LinkHand"]]],
+      LineSpacing->{1.4, 0},ExpressionUUID->
+      "88120b4c-a168-7a42-9a17-fa5bf4d165ad"],
+     "\[ThickSpace]\[ThickSpace]\[ThickSpace]\[ThickSpace]\[ThickSpace]\
+\[ThickSpace]",
+     Cell[BoxData[
+      TagBox[
+       ActionMenuBox[
+        FrameBox[Cell[TextData[{
+          "URL",
+          " ",
+          Cell[BoxData[
+           GraphicsBox[
+            {GrayLevel[0.66667], Thickness[0.13], 
+             LineBox[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]},
+            AspectRatio->1,
+            ImageSize->20,
+            PlotRange->{{-3, 4}, {-1, 1}}]],ExpressionUUID->
+           "72849ec9-937b-c846-b74b-e33517f91694"]
+         }],ExpressionUUID->"85be614f-1b61-a944-ba55-d69e42fddf04"],
+         StripOnInput->False],{
+        "\"Taggar/TOON/ref/FromTOON\"" :> None, 
+         "\"Copy Wolfram Documentation Center URL\"" :> 
+         CopyToClipboard["Taggar/TOON/ref/FromTOON"], Delimiter, 
+         "\"Copy web URL\"" :> 
+         Module[{DocumentationSearch`Private`nb$}, 
+           DocumentationSearch`Private`nb$ = 
+            NotebookPut[
+             Notebook[{
+               Cell[BoxData[
+                 MakeBoxes[
+                  Hyperlink[
+                   "http://reference.wolfram.com/language/Taggar/TOON/ref/\
+FromTOON.html"], StandardForm]], "Input", TextClipboardType -> "PlainText"]}, 
+               Visible -> False]]; 
+           SelectionMove[DocumentationSearch`Private`nb$, All, Notebook]; 
+           FrontEndTokenExecute[DocumentationSearch`Private`nb$, "Copy"]; 
+           NotebookClose[DocumentationSearch`Private`nb$]; Null], 
+         "\"Go to web URL\"" :> 
+         FrontEndExecute[{
+           NotebookLocate[{
+             URL[(If[TrueQ[False], 
+                  "http://reference.wolfram.com/system-modeler/", 
+                  "http://reference.wolfram.com/language/"] <> 
+                "Taggar/TOON/ref/FromTOON") <> ".html"], None}]}]},
+        Appearance->None,
+        MenuAppearance->Automatic,
+        MenuStyle->"URLMenu"],
+       MouseAppearanceTag["LinkHand"]]],
+      LineSpacing->{1.4, 0},ExpressionUUID->
+      "35b3421f-d27e-0f49-b04d-db9c2d3aca99"]
+    }], "AnchorBar",
+     CacheGraphics->False,ExpressionUUID->
+     "39e47973-6936-cf42-8652-1426abf84e27"]}
+  }]], "AnchorBarGrid",
+ GridBoxOptions->{GridBoxItemSize->{"Columns" -> {
+     Scaled[0.65], {
+      Scaled[0.34]}}, "ColumnsIndexed" -> {}, "Rows" -> {{1.}}, 
+   "RowsIndexed" -> {}}},
+ CellID->1,ExpressionUUID->"2a001987-4ee6-b148-8514-dc8090255f45"],
+
+Cell["Taggar`TOON`", "ContextNameCell",ExpressionUUID->"61abfe73-03b8-d34d-b734-6eb7fa7dd386"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[GridBox[{
+   {Cell[TextData[{
+     Cell[
+     "FromTOON", "ObjectName",ExpressionUUID->
+      "2a163216-38dd-1e42-869e-f1e9caff8f6a"],
+     Cell[BoxData[
+      TemplateBox[{8},
+       "Spacer1"]],ExpressionUUID->"7ad779e1-a3d2-d943-9c63-0fe4c1329021"],
+     Cell[BoxData[
+     ""], "ObjectNameTranslation",ExpressionUUID->
+      "ba9028bb-b3f4-0d46-99c6-e8817285bc1f"]
+    }],ExpressionUUID->"8cac2725-b53b-6345-89ca-92e01121956d"], 
+    "\[SpanFromLeft]"}
+  }]], "ObjectNameGrid",ExpressionUUID->"ac7fe458-6124-1b4d-b8f9-\
+bbe7a7242920"],
+
+Cell[BoxData[GridBox[{
+   {"", Cell[TextData[{
+     Cell[BoxData[
+      RowBox[{"FromTOON", "[", "]"}]], "InlineFormula",
+      FontFamily->"Source Sans Pro",ExpressionUUID->
+      "338ffc85-e51b-6b48-a5c5-f494fa881e41"],
+     " \[LineSeparator]XXXX"
+    }],ExpressionUUID->"1ee01241-121f-5942-92a9-a799dd85c527"]}
+  }]], "Usage",
+ CellID->63663,ExpressionUUID->"8c371625-47af-7048-b76e-9238e3a0a27e"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ Cell[BoxData[
+  DynamicBox[ToBoxes[
+    If[
+     MatchQ[
+      CurrentValue[
+       EvaluationNotebook[], {
+       TaggingRules, "Openers", "PrimaryExamplesSection"}, Open], 
+      Alternatives[True, Open]], 
+     Style[
+      Graphics[{
+        Thickness[0.18], 
+        RGBColor[0.8509803921568627, 0.396078431372549, 0], 
+        Line[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]}, AspectRatio -> 1, 
+       PlotRange -> {{-3, 4}, {-1, 1}}, ImageSize -> 20], Magnification -> 
+      0.68 Inherited], 
+     Rotate[
+      Style[
+       Graphics[{
+         Thickness[0.18], 
+         RGBColor[0.8509803921568627, 0.396078431372549, 0], 
+         Line[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]}, AspectRatio -> 1, 
+        PlotRange -> {{-3, 4}, {-1, 1}}, ImageSize -> 20], Magnification -> 
+       0.68 Inherited], Rational[1, 2] Pi, {-1.65, -1}]]]]],ExpressionUUID->
+  "6d556cb8-9e22-8349-a524-a7987a2ffc77"],
+ Cell[BoxData[
+  TemplateBox[{1},
+   "Spacer1"]],ExpressionUUID->"ea337d3b-2d60-6b46-be87-58dda23136a9"],
+ "Examples",
+ "\[NonBreakingSpace]\[NonBreakingSpace]",
+ Cell["(0)", "ExampleCount",ExpressionUUID->
+  "16b07de0-5912-9344-a847-dec625af6883"]
+}], "PrimaryExamplesSection",
+ WholeCellGroupOpener->True,
+ CacheGraphics->False,
+ CellTags->"PrimaryExamplesSection",
+ CellID->229509622,ExpressionUUID->"db9c0168-cce0-a746-a1b0-7448474741bd"],
+
+Cell[BoxData[
+ RowBox[{"Needs", "[", "\"\<Taggar`TOON`\>\"", "]"}]], "Input", "ExampleInitialization",
+ CellLabel->"In[1]:=",
+ CellID->223924852,ExpressionUUID->"13243550-b300-5644-b6bb-6d974fd7d83b"]
+}, Dynamic[CurrentValue[
+ EvaluationNotebook[], {TaggingRules, "Openers", "PrimaryExamplesSection"}, 
+  Closed]]]],
+
+Cell[BoxData[GridBox[{
+   {
+    DynamicBox[FEPrivate`ImportImage[
+      FrontEnd`FileName[{"Documentation", "FooterIcons"}, "RelatedGuide.png"]],
+     ImageSizeCache->{50., {26.472656144876964`, 33.527343855123036`}}], 
+    GridBox[{
+      {
+       StyleBox[
+        RowBox[{"Related", " ", "Guides"}], "MoreAboutSection"]},
+      {
+       RowBox[{"\[FilledVerySmallSquare]", Cell[BoxData[
+         TemplateBox[{
+           Cell[
+            TextData["TOON"]], "paclet:Taggar/TOON/guide/TOON"},
+          "RefLinkPlain",
+          BaseStyle->{"MoreAbout"}]], "MoreAbout",ExpressionUUID->
+         "52e042e8-d146-604e-8cbb-fa80a7acdbd4"]}]}
+     }]}
+  }]], "MoreAboutSection",ExpressionUUID->"20d93b85-85a6-4b43-a557-\
+291ebb26070c"],
+
+Cell[" ", "FooterCell",ExpressionUUID->"e75db4f3-3469-e74e-ab89-676fb77fa197"]
+},
+Saveable->False,
+ScreenStyleEnvironment->"Working",
+WindowSize->{900, 531.75},
+WindowMargins->{{0, Automatic}, {Automatic, 0}},
+WindowTitle->"FromTOON",
+Visible->True,
+TaggingRules->{
+ "ModificationHighlight" -> False, "ColorType" -> "", "LinkTrails" -> "", 
+  "ExampleCounter" -> 1, 
+  "Openers" -> {
+   "PrimaryExamplesSection" -> Open, "ExampleSection" -> {"0" -> Open}, 
+    "AllOptsTable" -> Closed}, "NewStyles" -> True, 
+  "CitationPopupData" -> $Failed, "ShowCitation" -> False, "HasOptions" -> 
+  True, "RootCaptions" -> "", "HeaderCoreAreaLink" -> {}, 
+  "Metadata" -> {
+   "built" -> "{2025, 12, 25, 11, 34, 50.0006472}", 
+    "history" -> {"XX", "", "", ""}, "context" -> "Taggar`TOON`", 
+    "keywords" -> {}, "specialkeywords" -> {}, 
+    "tutorialcollectionlinks" -> {}, "index" -> True, "label" -> 
+    "Taggar/ T O O N Symbol", "language" -> "en", "paclet" -> "Taggar/TOON", 
+    "status" -> "None", "summary" -> "FromTOON[] XXXX", "synonyms" -> {}, 
+    "tabletags" -> {}, "title" -> "FromTOON", "titlemodifier" -> "", 
+    "metadescription" -> "", "windowtitle" -> "FromTOON", "type" -> "Symbol", 
+    "uri" -> "Taggar/TOON/ref/FromTOON"}},
+FrontEndVersion->"14.3 for Microsoft Windows (64-bit) (July 8, 2025)",
+StyleDefinitions->FrontEnd`FileName[{"Wolfram"}, "Reference.nb"],
+ExpressionUUID->"28d899e5-6972-1642-9899-a4adcd668176"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{
+ "PrimaryExamplesSection"->{
+  Cell[5679, 157, 1353, 36, 70, "PrimaryExamplesSection",ExpressionUUID->"db9c0168-cce0-a746-a1b0-7448474741bd",
+   CellTags->"PrimaryExamplesSection",
+   CellID->229509622]}
+ }
+*)
+(*CellTagsIndex
+CellTagsIndex->{
+ {"PrimaryExamplesSection", 9650, 259}
+ }
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[576, 21, 3989, 100, 70, "AnchorBarGrid",ExpressionUUID->"2a001987-4ee6-b148-8514-dc8090255f45",
+ CellID->1],
+Cell[4568, 123, 94, 0, 70, "ContextNameCell",ExpressionUUID->"61abfe73-03b8-d34d-b734-6eb7fa7dd386"],
+Cell[CellGroupData[{
+Cell[4687, 127, 551, 14, 70, "ObjectNameGrid",ExpressionUUID->"ac7fe458-6124-1b4d-b8f9-bbe7a7242920"],
+Cell[5241, 143, 401, 9, 70, "Usage",ExpressionUUID->"8c371625-47af-7048-b76e-9238e3a0a27e",
+ CellID->63663]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[5679, 157, 1353, 36, 70, "PrimaryExamplesSection",ExpressionUUID->"db9c0168-cce0-a746-a1b0-7448474741bd",
+ CellTags->"PrimaryExamplesSection",
+ CellID->229509622],
+Cell[7035, 195, 200, 3, 70, "Input",ExpressionUUID->"13243550-b300-5644-b6bb-6d974fd7d83b",
+ CellID->223924852]
+}, Dynamic[CurrentValue[EvaluationNotebook[], {TaggingRules, "Openers", "PrimaryExamplesSection"}, Closed]]]],
+Cell[7353, 203, 732, 19, 70, "MoreAboutSection",ExpressionUUID->"20d93b85-85a6-4b43-a557-291ebb26070c"],
+Cell[8088, 224, 78, 0, 70, "FooterCell",ExpressionUUID->"e75db4f3-3469-e74e-ab89-676fb77fa197"]
+}
+]
+*)
+
+(* End of internal cache information *)

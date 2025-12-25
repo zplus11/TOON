@@ -60,13 +60,23 @@ tab = "\t";
 
 
 (* ::Text:: *)
-(*Delimiters*)
+(*Options*)
 
 
 delimiters = <|"comma" -> comma,
                 "tab" -> tab,
                 "pipe" -> pipe|>;
 defaultDelimiter = delimiters["comma"];
+
+
+defaultIndentation = 2;
+
+
+keyFolding = {"Off", "Safe"};
+defaultKeyFolding = "Off";
+
+
+defaultKeyFoldingDepth = Infinity;
 
 
 (* ::Text:: *)

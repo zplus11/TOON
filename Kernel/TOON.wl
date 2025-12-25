@@ -31,33 +31,44 @@ Get /@ {
 ClearAll @ ToTOON
 Options[ToTOON] = {
 	"Delimiter" -> ",",
-	"Indent" -> 2
+	"Indent" -> 2,
+	"KeyFolding" -> "Off",
+	"FlattenDepth" -> Infinity
 };
 ToTOON::unsupp = "Unsupported type `2`, converting to null. Value: `1`";
 ToTOON::badopt = "Invalid value for option `1`: `2`.";
 ToTOON[expr_, opts : OptionsPattern[]] :=
 	Module[
-		{assoc, delim, indent},
+		{assoc, delim, indent, keyfolding, depth},
 		
 		assoc = Association @ FilterRules[{opts}, Options[ToTOON]];
 		
-		delim = Lookup[assoc, "Delimiter", ","];
-		If[!MemberQ[{",", "|", "\t"}, delim],
+		delim = Lookup[assoc, "Delimiter", defaultDelimiter];
+		If[!MemberQ[Values @ delimiters, delim],
 			Message[ToTOON::badopt, "Delimiter", delim];
-			Return[$Failed];];
+			Return[$Failed]];
 			
-		indent = Lookup[assoc, "Indent", 2];
+		indent = Lookup[assoc, "Indent", defaultIndentation];
 		If[!IntegerQ[indent] || indent < 1,
 			Message[ToTOON::badopt, "Indent", indent];
-			Return[$Failed];];
+			Return[$Failed]];
+		
+		keyfolding = Lookup[assoc, "KeyFolding", defaultKeyFolding];
+		If[!MemberQ[{"Off", "Safe"}, keyfolding],
+			Message[ToTOON::badopt, "KeyFolding", keyfolding];
+			Return[$Failed]];
+		
+		depth = Lookup[assoc, "FlattenDepth", defaultKeyFoldingDepth];
+		If[!MatchQ[depth, _Integer | Infinity] || depth < 0,
+			Message[ToTOON::badopt, "FlattenDepth", depth];
+			Return[$Failed]];
 			
-		encode[expr, assoc]
-]
+		encode[expr, assoc]]
 
 
 ClearAll @ FromTOON
 FromTOON[str_String, opts : OptionsPattern[]] :=
-	decode[expr, Association @ FilterRules[{opts}, Options[FromTOON]]]
+	decode[str, Association @ FilterRules[{opts}, Options[FromTOON]]]
 
 
 (* ::Section:: *)

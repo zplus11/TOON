@@ -35,8 +35,8 @@ normalise[value_] :=
 				#1 -> normalise[#2] &,
 				value
 			],
-		True, Message[ToTOON::unsupp, value, Head @ value]; Null
-	]
+		MatchQ[value, _Missing], Null,
+		True, Message[ToTOON::unsupp, value, Head @ value]; Null]
 
 
 primitiveQ[value_] :=
@@ -92,8 +92,7 @@ safeUnquotedQ[value_String, delimiter_: defaultDelimiter] :=
 			Throw[False]];
 		If[StringContainsQ[value, delimiter], Throw[False]];
 		If[StringStartsQ[value, listItemMarker], Throw[False]];
-		Throw @ True
-	]
+		Throw @ True]
 safeUnquotedQ[_, ___] := False
 
 
@@ -131,6 +130,16 @@ encodeKeyValuePair[key_, value_, opts_, i_] :=
 		encodeValue[value, opts, i, key]]
 
 
+foldHead[expr_, depth_] :=
+	Module[
+		{keys = {}, cur = expr, d = depth},
+		
+		While[d > 0 && AssociationQ[cur] && Length[cur] == 1,
+			keys = Append[keys, First@Keys[cur]];
+			cur = First@Values[cur]; d--];
+			{StringRiffle[keys, "."], cur}]
+
+
 (* ::Text:: *)
 (*Arrays:*)
 
@@ -143,28 +152,35 @@ encodeHeader[key_, n_] :=
 
 encodeArrayContent[arr_, opts_, depth_] :=
 	Module[
-		{delimiter = Lookup[opts, "Delimiter", defaultDelimiter]},
+		{del = Lookup[opts, "Delimiter", defaultDelimiter],
+		 tabular},
 		
+		If[Length[arr] == 0, Return[]];
 		Which[
 			arrayArraysQ[arr],
-				Scan[If[
-						AllTrue[#, primitiveQ], 
-							sowLine[listItemPrefix <> "[" <> ToString@Length[#] <>
-								"]: " <> StringRiffle[encodePrimitive[#, opts] & /@ #, delimiter], depth],
-						encodeValue[#, opts, depth, None]] &,
-					arr],
+				Scan[If[AllTrue[#, primitiveQ],
+					With[
+						{vals = encodePrimitive[#, opts] & /@ #,
+						joined = StringRiffle[encodePrimitive[#, opts] & /@ #, del],
+						header = formatHeader[None, Length[#], None, del]},
+						
+						sowLine[listItemPrefix <> header <> If[joined != "", " " <> joined, ""], depth]],
+							encodeArray[#, opts, depth, None]] &, arr],
 			arrayObjectsQ[arr],
-				Scan[encodeObjectAsListItem[#, opts, depth] &,
-					arr],
+				tabular = detectTabularHeader[arr, del];
+				If[tabular =!= None,
+					Scan[sowLine[StringRiffle[encodePrimitive[#[#2], opts] & @@@ 
+								Transpose[{ConstantArray[#, Length[tabular]], tabular}], del], depth] &,
+						arr],
+					Scan[encodeObjectAsListItem[#, opts, depth] &, arr]],
 			True,
-				Scan[
-					Which[
+				Scan[Which[
 						primitiveQ[#],
 							sowLine[listItemPrefix <> encodePrimitive[#, opts], depth],
 						objectQ[#],
 							encodeObjectAsListItem[#, opts, depth],
 						arrayQ[#],
-							encodeValue[#, opts, depth, None]] &,
+							encodeArray[#, opts, depth, None]] &,
 					arr]]]
 
 
@@ -174,10 +190,10 @@ detectTabularHeader[arr_, delimiter_] :=
 		
 		If[Length[arr] < 2, Return[None]];
 		If[arr === {}, Return[None]];
-		firstKeys = Keys @ First[arr] // Sort;
+		firstKeys = Keys @ First[arr];
 		
 		Catch[Do[
-			If[Sort@Keys[obj] =!= firstKeys, Throw[None]];
+			If[Sort@Keys[obj] =!= Sort@firstKeys, Throw[None]];
 			If[!AllTrue[Values[obj], primitiveQ], Throw[None]],
 			{obj, Rest @ arr}];
 		Throw[firstKeys]]]

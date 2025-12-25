@@ -1,0 +1,209 @@
+(* ::Package:: *)
+
+(* ::Section:: *)
+(*Package Header*)
+
+
+Begin["Taggar`TOON`Private`"];
+
+
+(* ::Section:: *)
+(*Definitions*)
+
+
+(* ::Text:: *)
+(*Normalising values. Converts Mathematica-specific types to JSON-compatible values before encoding:*)
+(*- DateObject \[RightArrow] ISO 8601 strings*)
+(*- Infinity/Indeterminate \[RightArrow] null*)
+(*- Symbols \[RightArrow] null*)
+(*- Negative zero \[RightArrow] zero*)
+
+
+normalise[value_] :=
+	Which[
+		value === Null, Null,
+		BooleanQ[value] || IntegerQ[value] || StringQ[value], value,
+		MatchQ[value, 0. | -0.], 0,
+		MatchQ[value, _Real], If[2 value === value, Null, value],
+		MatchQ[value, _Complex], value,
+		DateObjectQ[value], DateString[value, "ISODateTime"],
+		ListQ[value], normalise /@ value,
+		(* datasets -> list of associations *)
+		MatchQ[value, _Dataset], Normal @ value,
+		AssociationQ[value], Association @
+			KeyValueMap[
+				#1 -> normalise[#2] &,
+				value
+			],
+		MatchQ[value, _Missing], Null,
+		True, Message[ToTOON::unsupp, value, Head @ value]; Null]
+
+
+primitiveQ[value_] :=
+	MatchQ[
+		value,
+		Null | True | False | _String |
+		_Integer | _Rational | _Complex
+	] || RealValuedNumberQ[value]
+
+
+arrayQ = ListQ;
+
+
+objectQ = AssociationQ;
+
+
+arrayPrimitivesQ[l_List] := AllTrue[l, primitiveQ]
+arrayPrimitivesQ[_] := False
+
+arrayArraysQ[l_List] := AllTrue[l, arrayQ]
+arrayArraysQ[_] := False
+
+arrayObjectsQ[l_List] := AllTrue[l, objectQ]
+arrayObjectsQ[_] := False
+
+
+(* ::Text:: *)
+(*Validation:*)
+
+
+validUnquotedKeyQ[key_String] :=
+	key =!= "" && StringMatchQ[key,
+		RegularExpression[regexPatterns["validKey"]],
+		IgnoreCase -> True
+	]
+validUnquotedKeyQ[_] := False
+
+
+safeUnquotedQ[value_String, delimiter_: defaultDelimiter] :=
+	Catch[
+		If[value === "", Throw[False]];
+		If[value =!= StringTrim[value], Throw[False]];
+		If[
+			MatchQ[value, literalNull | literalTrue | literalFalse],
+			Throw[False]
+		];
+		If[StringContainsQ[value, {":", "\"", "\\"}], Throw[False]];
+		If[StringMatchQ[value, ___ ~~ RegularExpression["[+-]?(\\d+\\.?\\d*|\\.\\d+)([eE][+-]?\\d+)?"]
+			~~ ___], Throw[False]];
+		If[StringMatchQ[value, ___ ~~ RegularExpression["[\\[\\]{}]"] ~~ ___],
+			Throw[False]];
+		If[StringMatchQ[value, ___ ~~ RegularExpression["[\\n\\r\\t]"] ~~ ___],
+			Throw[False]];
+		If[StringContainsQ[value, delimiter], Throw[False]];
+		If[StringStartsQ[value, listItemMarker], Throw[False]];
+		Throw @ True]
+safeUnquotedQ[_, ___] := False
+
+
+(* ::Text:: *)
+(*Encoding strings:*)
+
+
+escapeString[str_] :=
+	doubleQuote <> StringReplace[
+		ToString @ str,
+		{backslash -> backslash <> backslash,
+		 doubleQuote -> backslash <> doubleQuote,
+		 newLine -> backslash <> "n",
+		 carriageReturn -> backslash <> "r",
+		 tab -> backslash <> "t"}
+	] <> doubleQuote
+
+
+(* ::Text:: *)
+(*Objects:*)
+
+
+encodeKey[key_] :=
+	If[validUnquotedKeyQ @ key,
+		key,
+		escapeString @ key]
+
+
+encodeKeyValuePair[key_, value_, opts_, i_] :=
+	If[primitiveQ[value],
+		sowLine[
+			encodeKey[key] <> ": " <> encodePrimitive[value, opts],
+			i
+		],
+		encodeValue[value, opts, i, key]]
+
+
+(* ::Text:: *)
+(*Arrays:*)
+
+
+encodeHeader[key_, n_] :=
+	If[key === None,
+		"[" <> ToString@n <> "]:",
+		encodeKey[key] <> "[" <> ToString@n <> "]:"]
+
+
+encodeArrayContent[arr_, opts_, depth_] :=
+	Module[
+		{delimiter = Lookup[opts, "Delimiter", defaultDelimiter]},
+		
+		Which[
+			arrayArraysQ[arr],
+				Scan[If[
+						AllTrue[#, primitiveQ], 
+							sowLine[listItemPrefix <> "[" <> ToString@Length[#] <>
+								"]: " <> StringRiffle[encodePrimitive[#, opts] & /@ #, delimiter], depth],
+						encodeValue[#, opts, depth, None]] &,
+					arr],
+			arrayObjectsQ[arr],
+				Scan[encodeObjectAsListItem[#, opts, depth] &,
+					arr],
+			True,
+				Scan[
+					Which[
+						primitiveQ[#],
+							sowLine[listItemPrefix <> encodePrimitive[#, opts], depth],
+						objectQ[#],
+							encodeObjectAsListItem[#, opts, depth],
+						arrayQ[#],
+							encodeValue[#, opts, depth, None]] &,
+					arr]]]
+
+
+detectTabularHeader[arr_, delimiter_] :=
+	Module[
+		{firstKeys, firstKeySet},
+		
+		If[Length[arr] < 2, Return[None]];
+		If[arr === {}, Return[None]];
+		firstKeys = Keys @ First[arr] // Sort;
+		
+		Catch[Do[
+			If[Sort@Keys[obj] =!= firstKeys, Throw[None]];
+			If[!AllTrue[Values[obj], primitiveQ], Throw[None]],
+			{obj, Rest @ arr}];
+		Throw[firstKeys]]]
+
+
+tabularArrayQ[arr_, delimiter_] :=
+	detectTabularHeader[arr, delimiter] =!= None
+
+
+formatHeader[key_, length_, fields_, delimiter_] :=
+	Module[
+		{fieldsStr = "", lengthStr},
+		
+		If[fields =!= None && fields =!= {},
+			fieldsStr = "{" <> StringRiffle[encodeKey /@ fields, delimiter] <> "}"];
+		
+		If[delimiter =!= defaultDelimiter,
+			lengthStr = "[" <> ToString[length] <> delimiter <> "]",
+			lengthStr = "[" <> ToString[length] <> "]"];
+
+		If[key =!= None,
+			encodeKey[key] <> lengthStr <> fieldsStr <> ":",
+			lengthStr <> fieldsStr <> ":"]]
+
+
+(* ::Section:: *)
+(*Package Footer*)
+
+
+End[];
