@@ -95,7 +95,7 @@ VerificationTest[(* 15 *)
 VerificationTest[(* 16 *)
 	ToTOON[{1,  "x", {2,  3}, Association["k" -> "v"], Null}]
 	,
-	"[5]:\n  - 1\n  - x\n  - [2]: 2,3\n  - k: v\n  - null"	
+	"[5]:\n  - 1\n  - x\n  - [2]: 2,3\n  - k: v\n  - null"
 ]
 
 VerificationTest[(* 17 *)
@@ -107,7 +107,7 @@ VerificationTest[(* 17 *)
 VerificationTest[(* 18 *)
 	ToTOON[Association["levels" -> {{1,  {2,  {3}}},  Association["x" -> {Association["y" -> True]}]}],  "Delimiter" -> "|"]
 	,
-	"levels[2]:\n  - [2]:\n    - 1\n  - x[1]:\n      - y: true"	
+	"levels[2|]:\n  - [2|]:\n    - 1\n    [2|]:\n      - 2\n      - [1|]: 3\n  - x[1]:\n      - y: true"
 ]
 
 VerificationTest[(* 19 *)

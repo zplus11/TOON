@@ -1,10 +1,14 @@
 (* ::Package:: *)
 
+PacletDirectoryLoad["D:/m/Taggar"]
+<<Taggar`TOON`
+
+
 (* ::Text:: *)
 (*Spec-compliance fixtures:*)
 
 
-ClearAll[normaliseOptions, testTo, testFrom, runFixtureTo, runFixtureFrom];
+ClearAll[normaliseOptions, test, runFixture];
 
 
 normaliseOptions[opts_Association] :=
@@ -15,35 +19,30 @@ normaliseOptions[opts_Association] :=
 				_, k] -> Switch[v, "safe", "Safe", "off", "Off", _, v]],
 			opts]
 
-testTo[test_] := Module[{opts, rules, out, expected, pass},
+test[test_, f_] := Module[{opts, rules, out, expected, pass},
     opts = normaliseOptions @ Lookup[test, "options", <||>];
 	rules = Sequence @@ Normal[opts];
-	out = ToTOON[test["input"], rules];
+	out = f[test["input"], rules];
     expected = test["expected"];
     pass = StringTrim[out] === StringTrim[expected];
 
-    Return@pass
+    <|"Pass" -> pass, "Name" -> test["name"], "Expected" -> expected, "Received" -> out|>
 ]
 
-testFrom[test_] := Module[{opts, rules, out, expected, pass},
-    opts = normaliseOptions @ Lookup[test, "options", <||>];
-	rules = Sequence @@ Normal[opts];
-	out = #1&[test["input"], rules];
-    expected = test["expected"];
-    pass = StringTrim[out] === StringTrim[expected];
-
-    Return@pass
-]
-
-runFixtureTo[fixture_] := testTo /@ Import[fixture, "RawJSON"]["tests"]
-runFixtureFrom[fixture_] := testFrom /@ Import[fixture, "RawJSON"]["tests"]
+runFixture[fixture_, f_] := test[#, f] & /@ Import[fixture, "RawJSON"]["tests"]
 
 
 encode = FileNames[All, NotebookDirectory[] <> "fixtures/encode"];
 decode = FileNames[All, NotebookDirectory[] <> "fixtures/decode"];
 
 
-runFixtureTo /@ encode // Flatten // Total
+res = Function[{fix}, runFixture[fix, ToTOON]] /@ encode // Flatten;
+
+
+res[[All, 1]] // Total
+
+
+Select[res, !#[[1]] &] // Dataset
 
 
 runFixtureFrom /@ decode // Flatten // Total
@@ -54,3 +53,7 @@ runFixtureFrom /@ decode // Flatten // Total
 
 
 TestReport[NotebookDirectory[] <> "ToTOON.wlt"]
+TabView[Column/@%["ResultsByOutcome"]]
+
+
+

@@ -17,19 +17,28 @@ Begin["Taggar`TOON`Private`"];
 (*- Infinity/Indeterminate \[RightArrow] null*)
 (*- Symbols \[RightArrow] null*)
 (*- Negative zero \[RightArrow] zero*)
+(*- Dataset \[RightArrow] Normal @ Dataset*)
+(*- Quantity \[RightArrow] String format*)
+(*- Rational a/b -> a/b in string form*)
 
 
 normalise[value_] :=
 	Which[
 		value === Null, Null,
 		BooleanQ[value] || IntegerQ[value] || StringQ[value], value,
-		MatchQ[value, 0. | -0.], 0,
+		value === 0., 0.,
+		MatchQ[value, _Rational],
+			ToString@*normalise @ Numerator[value] <> "/" <>
+				ToString@*normalise @ Denominator[value],
 		MatchQ[value, _Real], If[2 value === value, Null, value],
 		MatchQ[value, _Complex], value,
 		DateObjectQ[value], DateString[value, "ISODateTime"],
 		ListQ[value], normalise /@ value,
-		(* datasets -> list of associations *)
+		(* Dataset -> list of associations *)
 		MatchQ[value, _Dataset], Normal @ value,
+		(* Quantity -> strigified *)
+		MatchQ[value, _Quantity], ToString@QuantityMagnitude[value] <> " " <>
+			QuantityUnit@value,
 		AssociationQ[value], Association @
 			KeyValueMap[
 				#1 -> normalise[#2] &,
@@ -84,8 +93,8 @@ safeUnquotedQ[value_String, delimiter_: defaultDelimiter] :=
 			Throw[False]
 		];
 		If[StringContainsQ[value, {":", "\"", "\\"}], Throw[False]];
-		If[StringMatchQ[value, ___ ~~ RegularExpression["[+-]?(\\d+\\.?\\d*|\\.\\d+)([eE][+-]?\\d+)?"]
-			~~ ___], Throw[False]];
+		If[StringMatchQ[value, RegularExpression["[+-]?(\\d+\\.?\\d*|\\.\\d+)([eE][+-]?\\d+)?"]], 
+			Throw[False]];
 		If[StringMatchQ[value, ___ ~~ RegularExpression["[\\[\\]{}]"] ~~ ___],
 			Throw[False]];
 		If[StringMatchQ[value, ___ ~~ RegularExpression["[\\n\\r\\t]"] ~~ ___],
@@ -144,10 +153,13 @@ foldHead[expr_, depth_] :=
 (*Arrays:*)
 
 
-encodeHeader[key_, n_] :=
+encodeHeader[key_, n_, opts_] :=
 	If[key === None,
-		"[" <> ToString@n <> "]:",
-		encodeKey[key] <> "[" <> ToString@n <> "]:"]
+		"", encodeKey[key]] <>
+		"[" <> ToString@n <> 
+			With[{d = Lookup[opts, "Delimiter", defaultDelimiter]},
+				If[d === defaultDelimiter,
+				"", d]] <> "]:"
 
 
 encodeArrayContent[arr_, opts_, depth_] :=
@@ -165,7 +177,7 @@ encodeArrayContent[arr_, opts_, depth_] :=
 						header = formatHeader[None, Length[#], None, del]},
 						
 						sowLine[listItemPrefix <> header <> If[joined != "", " " <> joined, ""], depth]],
-							encodeArray[#, opts, depth, None]] &, arr],
+							encodeValue[#, opts, depth, None]] &, arr],
 			arrayObjectsQ[arr],
 				tabular = detectTabularHeader[arr, del];
 				If[tabular =!= None,
@@ -180,7 +192,7 @@ encodeArrayContent[arr_, opts_, depth_] :=
 						objectQ[#],
 							encodeObjectAsListItem[#, opts, depth],
 						arrayQ[#],
-							encodeArray[#, opts, depth, None]] &,
+							encodeValue[#, opts, depth, None]] &,
 					arr]]]
 
 
