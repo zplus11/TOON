@@ -17,19 +17,28 @@ Begin["Taggar`TOON`Private`"];
 (*- Infinity/Indeterminate \[RightArrow] null*)
 (*- Symbols \[RightArrow] null*)
 (*- Negative zero \[RightArrow] zero*)
+(*- Dataset \[RightArrow] Normal @ Dataset*)
+(*- Quantity \[RightArrow] String format*)
+(*- Rational a/b -> a/b in string form*)
 
 
 normalise[value_] :=
 	Which[
 		value === Null, Null,
 		BooleanQ[value] || IntegerQ[value] || StringQ[value], value,
-		MatchQ[value, 0. | -0.], 0,
+		value === 0., 0.,
+		MatchQ[value, _Rational],
+			ToString@*normalise @ Numerator[value] <> "/" <>
+				ToString@*normalise @ Denominator[value],
 		MatchQ[value, _Real], If[2 value === value, Null, value],
 		MatchQ[value, _Complex], value,
 		DateObjectQ[value], DateString[value, "ISODateTime"],
 		ListQ[value], normalise /@ value,
-		(* datasets -> list of associations *)
+		(* Dataset -> list of associations *)
 		MatchQ[value, _Dataset], Normal @ value,
+		(* Quantity -> strigified *)
+		MatchQ[value, _Quantity], ToString@QuantityMagnitude[value] <> " " <>
+			QuantityUnit@value,
 		AssociationQ[value], Association @
 			KeyValueMap[
 				#1 -> normalise[#2] &,
@@ -84,8 +93,8 @@ safeUnquotedQ[value_String, delimiter_: defaultDelimiter] :=
 			Throw[False]
 		];
 		If[StringContainsQ[value, {":", "\"", "\\"}], Throw[False]];
-		If[StringMatchQ[value, ___ ~~ RegularExpression["[+-]?(\\d+\\.?\\d*|\\.\\d+)([eE][+-]?\\d+)?"]
-			~~ ___], Throw[False]];
+		If[StringMatchQ[value, RegularExpression["[+-]?(\\d+\\.?\\d*|\\.\\d+)([eE][+-]?\\d+)?"]], 
+			Throw[False]];
 		If[StringMatchQ[value, ___ ~~ RegularExpression["[\\[\\]{}]"] ~~ ___],
 			Throw[False]];
 		If[StringMatchQ[value, ___ ~~ RegularExpression["[\\n\\r\\t]"] ~~ ___],
@@ -130,34 +139,54 @@ encodeKeyValuePair[key_, value_, opts_, i_] :=
 		encodeValue[value, opts, i, key]]
 
 
+foldHead[expr_, depth_] :=
+	Module[
+		{keys = {}, cur = expr, d = depth},
+		
+		While[d > 0 && AssociationQ[cur] && Length[cur] == 1,
+			keys = Append[keys, First@Keys[cur]];
+			cur = First@Values[cur]; d--];
+			{StringRiffle[keys, "."], cur}]
+
+
 (* ::Text:: *)
 (*Arrays:*)
 
 
-encodeHeader[key_, n_] :=
+encodeHeader[key_, n_, opts_] :=
 	If[key === None,
-		"[" <> ToString@n <> "]:",
-		encodeKey[key] <> "[" <> ToString@n <> "]:"]
+		"", encodeKey[key]] <>
+		"[" <> ToString@n <> 
+			With[{d = Lookup[opts, "Delimiter", defaultDelimiter]},
+				If[d === defaultDelimiter,
+				"", d]] <> "]:"
 
 
 encodeArrayContent[arr_, opts_, depth_] :=
 	Module[
-		{delimiter = Lookup[opts, "Delimiter", defaultDelimiter]},
+		{del = Lookup[opts, "Delimiter", defaultDelimiter],
+		 tabular},
 		
+		If[Length[arr] == 0, Return[]];
 		Which[
 			arrayArraysQ[arr],
-				Scan[If[
-						AllTrue[#, primitiveQ], 
-							sowLine[listItemPrefix <> "[" <> ToString@Length[#] <>
-								"]: " <> StringRiffle[encodePrimitive[#, opts] & /@ #, delimiter], depth],
-						encodeValue[#, opts, depth, None]] &,
-					arr],
+				Scan[If[AllTrue[#, primitiveQ],
+					With[
+						{vals = encodePrimitive[#, opts] & /@ #,
+						joined = StringRiffle[encodePrimitive[#, opts] & /@ #, del],
+						header = formatHeader[None, Length[#], None, del]},
+						
+						sowLine[listItemPrefix <> header <> If[joined != "", " " <> joined, ""], depth]],
+							encodeValue[#, opts, depth, None]] &, arr],
 			arrayObjectsQ[arr],
-				Scan[encodeObjectAsListItem[#, opts, depth] &,
-					arr],
+				tabular = detectTabularHeader[arr, del];
+				If[tabular =!= None,
+					Scan[sowLine[StringRiffle[encodePrimitive[#[#2], opts] & @@@ 
+								Transpose[{ConstantArray[#, Length[tabular]], tabular}], del], depth] &,
+						arr],
+					Scan[encodeObjectAsListItem[#, opts, depth] &, arr]],
 			True,
-				Scan[
-					Which[
+				Scan[Which[
 						primitiveQ[#],
 							sowLine[listItemPrefix <> encodePrimitive[#, opts], depth],
 						objectQ[#],
@@ -173,10 +202,10 @@ detectTabularHeader[arr_, delimiter_] :=
 		
 		If[Length[arr] < 2, Return[None]];
 		If[arr === {}, Return[None]];
-		firstKeys = Keys @ First[arr] // Sort;
+		firstKeys = Keys @ First[arr];
 		
 		Catch[Do[
-			If[Sort@Keys[obj] =!= firstKeys, Throw[None]];
+			If[Sort@Keys[obj] =!= Sort@firstKeys, Throw[None]];
 			If[!AllTrue[Values[obj], primitiveQ], Throw[None]],
 			{obj, Rest @ arr}];
 		Throw[firstKeys]]]

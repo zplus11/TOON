@@ -23,26 +23,30 @@ Begin["`Private`"];
 Get /@ {
 	"Taggar`TOON`Encoder`",
 	"Taggar`TOON`Decoder`",
-	"Taggar`TOON`Utils`",
+	"Taggar`TOON`EncodeUtils`",
+	"Taggar`TOON`DecodeUtils`",
 	"Taggar`TOON`Constants`"
 }
 
 
-ClearAll @ ToTOON
+ClearAll @ ToTOON;
 Options[ToTOON] = {
-	"Delimiter" -> ",",
-	"Indent" -> 2,
-	"KeyFolding" -> "Off",
-	"FlattenDepth" -> Infinity
+	"Delimiter" -> defaultDelimiter,
+	"Indent" -> defaultIndentation,
+	"KeyFolding" -> defaultKeyFolding,
+	"FlattenDepth" -> defaultKeyFoldingDepth
 };
+SyntaxInformation[ToTOON] = {"ArgumentsPattern" -> {_, OptionsPattern[]}};
 ToTOON::unsupp = "Unsupported type `2`, converting to null. Value: `1`";
 ToTOON::badopt = "Invalid value for option `1`: `2`.";
+
 ToTOON[expr_, opts : OptionsPattern[]] :=
 	Module[
 		{assoc, delim, indent, keyfolding, depth},
 		
-		assoc = Association @ FilterRules[{opts}, Options[ToTOON]];
+		If[expr === None, Message[ToTOON::argx, ToTOON, 0]; Return @ $Failed];
 		
+		assoc = Association @ FilterRules[{opts}, Options[ToTOON]];
 		delim = Lookup[assoc, "Delimiter", defaultDelimiter];
 		If[!MemberQ[Values @ delimiters, delim],
 			Message[ToTOON::badopt, "Delimiter", delim];
@@ -64,6 +68,7 @@ ToTOON[expr_, opts : OptionsPattern[]] :=
 			Return[$Failed]];
 			
 		encode[expr, assoc]]
+ToTOON[] := (Message[ToTOON::argx, ToTOON]; $Failed)
 
 
 ClearAll @ FromTOON

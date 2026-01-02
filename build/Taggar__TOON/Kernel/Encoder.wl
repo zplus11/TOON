@@ -27,7 +27,7 @@ encode[expr_, opts_Association] :=
 			based on the type of expressions, and each of the sub-functions
 			Sow lines. These lines are then reaped at the end *)
 			Reap[encodeValue[norm, opts, 0, None],
-				"lines"][[2, 1]] // StringRiffle[#, "\n"] &]]
+				_][[2, 1]] // StringRiffle[#, "\n"] &]]
 
 
 indent[n_] :=
@@ -54,16 +54,14 @@ encodePrimitive[expr_, opts_] :=
 		IntegerQ[expr],
 			ToString[expr, InputForm],
 		MatchQ[expr, _Real],
-			Module[
-				{r},
-				r = Round[expr];
-				If[expr == r, ToString[r], ToString[expr, InputForm]]],
+			With[{o = ToString@DecimalForm[expr, Infinity]},
+				If[StringEndsQ[o, "."], o <> "0", o]],
 		StringQ[expr],
 			With[
 				{d = Lookup[opts, "Delimiter", defaultDelimiter]},
 				If[safeUnquotedQ[expr, d], expr, escapeString[expr]]],
 		MatchQ[expr, _Complex],
-			escapeString[ToString[Re @ expr, InputForm] <>
+			Throw@escapeString[ToString[Re @ expr, InputForm] <>
 				If[Im @ expr >= 0, "+", ""] <>
 				ToString[Im @ expr, InputForm] <> "i"],
 		True,
@@ -75,20 +73,37 @@ encodePrimitive[expr_, opts_] :=
 (*Objects:*)
 
 
-encodeValue[expr_Association /; expr === <||>, opts_, i_, key_] :=
+encodeValue[expr_?objectQ /; expr === <||>, opts_, i_, key_] :=
 	If[key === None,
 		sowLine["", i],
 		sowLine[encodeKey[key] <> ":", i]]
+
+
 encodeValue[expr_?objectQ, opts_, i_, key_] :=
 	Module[
-		{},
+		{depth = Lookup[opts, "FlattenDepth", defaultKeyFoldingDepth], foldedKey, rest,
+		 delimiter = Lookup[opts, "Delimiter", defaultDelimiter]},
 		
+		(* if key-folding is enabled (safe mode) and depth is
+		appropriate, we fold eligible (& sow) keys, segregating them
+		from the rest *)
+		If[key =!= None && Lookup[opts, "KeyFolding", "Off"] =!= defaultKeyFolding &&
+			depth > 1,
+				{foldedKey, rest} = foldHead[expr, depth];
+				sowLine[If[key === None, foldedKey, encodeKey @ key <> "." <> foldedKey] <> 
+					If[primitiveQ@rest, ": " <> encodePrimitive[rest, opts], ":"], i];
+					(* if rest is primitive, we're done here *)
+					If[!primitiveQ@rest,
+						(* else continue encoding un-folded tail *)
+						encodeValue[rest, opts, i+1, None]],
+		
+		(* fallback to original behaviour *)
 		If[key =!= None, sowLine[encodeKey[key] <> ":", i]];
 		
 		Scan[
 			encodeKeyValuePair[#[[1]], #[[2]], opts,
 				If[key === None, i, i + 1]] &,
-			Normal[expr]]]
+			Normal[expr]]]]
 
 
 (* ::Text:: *)
@@ -126,7 +141,7 @@ encodeArrayPrimitives[arr_, opts_, i_, key_] :=
 		delimiter = Lookup[opts, "Delimiter", defaultDelimiter];
 		joined = StringRiffle[encodePrimitive[#, opts] & /@ arr,
 			delimiter];
-		header = encodeHeader[key, Length[arr]];
+		header = encodeHeader[key, Length[arr], opts];
 		sowLine[header <> " " <> joined, i]
 	]
 
@@ -135,7 +150,7 @@ encodeArrayArrays[arr_, opts_, i_, key_] :=
 	Module[
 		{header},
 		
-		header = encodeHeader[key, Length[arr]];
+		header = encodeHeader[key, Length[arr], opts];
 		sowLine[header, i];
 		
 		Scan[
@@ -147,7 +162,7 @@ encodeArrayArrays[arr_, opts_, i_, key_] :=
 					vals = encodePrimitive[#, opts] & /@ #;
 					joined = StringRiffle[vals, delimiter];
 					sowLine[listItemPrefix <>
-						"[" <> ToString@Length[#] <> "]:" <>
+						encodeHeader[None, Length@#, opts] <>
 						If[joined === "", "", " " <> joined],
 						i + 1]],
 				(* else, nested array, repeat *)
@@ -173,7 +188,7 @@ encodeMixedArray[arr_, opts_, i_, key_] :=
 		{delimiter, header, tabularFields, joined},
 		
 		delimiter = Lookup[opts, "Delimiter", defaultDelimiter];
-		header = encodeHeader[key, Length[arr]];
+		header = encodeHeader[key, Length[arr], opts];
 		sowLine[header, i];
 		
 		Scan[
@@ -183,24 +198,28 @@ encodeMixedArray[arr_, opts_, i_, key_] :=
 				objectQ[#],
 					encodeObjectAsListItem[#, opts, i + 1],
 				arrayQ[#],
-					If[arrayPrimitivesQ[#],
-						joined = StringRiffle[encodePrimitive[#, opts] & /@ #, delimiter];
-						sowLine[
-							listItemPrefix <> "[" <> ToString@Length[#] <> "]:" <>
-								If[joined === "", "", " " <> joined],
-							i + 1],
-						(* non-inline array *)
-						tabularFields = If[arrayObjectsQ[#],
-							detectTabularHeader[#, delimiter],
-							None];
-						sowLine[listItemPrefix <> If[tabularFields === None,
-								"[" <> ToString@Length[#] <> "]:",
-								"[" <> ToString@Length[#] <> "]{" <>
-								StringRiffle[tabularFields, delimiter] <> "}:"],
-							i + 1];
-						If[tabularFields === None,
-							encodeArrayContent[#, opts, i + 2],
-							encodeTabularRows[#, opts, i + 2, tabularFields]]]] &,
+					With[
+						{ah = "[" <> ToString@Length@# <> 
+							With[{d = Lookup[opts, "Delimiter", defaultDelimiter]},
+							If[d === defaultDelimiter,
+								"", d]] <> "]"},
+						If[arrayPrimitivesQ[#],
+							(* inline array *)
+							joined = StringRiffle[encodePrimitive[#, opts] & /@ #, delimiter];
+							sowLine[
+								listItemPrefix <> ah <> ":" <>
+									If[joined === "", "", " " <> joined],
+								i + 1],
+							(* non-inline array *)
+							tabularFields = If[arrayObjectsQ[#],
+								detectTabularHeader[#, delimiter],
+								None];
+							sowLine[listItemPrefix <> If[tabularFields === None,
+									ah <> ":",
+									ah <> "{" <>
+									StringRiffle[tabularFields, delimiter] <> "}:"],
+								i + 1];
+							encodeArrayContent[#, opts, i + 2]]]] &,
 			arr]]
 
 
@@ -234,8 +253,8 @@ encodeObjectAsListItem[obj_, opts_, i_] :=
 				If[arrayPrimitivesQ[firstVal],
 					joined = StringRiffle[encodePrimitive[#, opts] & /@ firstVal,
 						delimiter];
-					sowLine[listItemPrefix <> encodeKey[firstKey] <> "[" <>
-							ToString@Length[firstVal] <> "]:" <> If[joined === "", "", " " <> joined],
+					sowLine[listItemPrefix <> encodeKey[firstKey] <> encodeHeader[None,
+						Length@firstVal, opts] <> If[joined === "", "", " " <> joined],
 						i],
 					tabularFields = If[arrayObjectsQ[firstVal],
 						detectTabularHeader[firstVal, delimiter], None];
@@ -243,7 +262,7 @@ encodeObjectAsListItem[obj_, opts_, i_] :=
 							ToString@Length[firstVal] <> "]" <> If[tabularFields === None, ":",
 								"{" <> StringRiffle[tabularFields, delimiter] <> "}:"],
 						i];
-					encodeArrayContent[firstVal, opts, i + 1]],
+					encodeArrayContent[firstVal, opts, i + 2]],
 			True,
 				sowLine[listItemPrefix, i];
 				encodeKeyValuePair[firstKey, firstVal, opts, i + 1]];

@@ -52,8 +52,5 @@ runFixtureFrom /@ decode // Flatten // Total
 (*ToTOON:*)
 
 
-TestReport[NotebookDirectory[] <> "ToTOON.wlt"]
-TabView[Column/@%["ResultsByOutcome"]]
-
-
-
+t = TestReport[NotebookDirectory[] <> "ToTOON.wlt"]
+TabView[Column /@ t["ResultsByOutcome"]]
