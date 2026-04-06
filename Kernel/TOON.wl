@@ -45,8 +45,8 @@ ToTOON[expr_, opts : OptionsPattern[]] :=
 		{assoc, delim, indent, keyfolding, depth},
 		
 		If[expr === None, Message[ToTOON::argx, ToTOON, 0]; Return @ $Failed];
-		
 		assoc = Association @ FilterRules[{opts}, Options[ToTOON]];
+		
 		delim = Lookup[assoc, "Delimiter", defaultDelimiter];
 		If[!MemberQ[Values @ delimiters, delim],
 			Message[ToTOON::badopt, "Delimiter", delim];
@@ -72,6 +72,11 @@ ToTOON[] := (Message[ToTOON::argx, ToTOON]; $Failed)
 
 
 ClearAll @ FromTOON
+Options[FromTOON] = {
+	"Indent" -> defaultIndentation,
+	"Strict" -> True,
+	"ExpandPaths" -> "Off"
+};
 FromTOON[str_String, opts : OptionsPattern[]] :=
 	decode[str, Association @ FilterRules[{opts}, Options[FromTOON]]]
 

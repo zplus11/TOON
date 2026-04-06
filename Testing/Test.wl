@@ -45,12 +45,12 @@ res[[All, 1]] // Total
 Select[res, !#[[1]] &] // Dataset
 
 
-runFixtureFrom /@ decode // Flatten // Total
-
-
 (* ::Text:: *)
 (*ToTOON:*)
 
 
 t = TestReport[NotebookDirectory[] <> "ToTOON.wlt"]
 TabView[Column /@ t["ResultsByOutcome"]]
+
+
+

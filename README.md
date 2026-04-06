@@ -24,7 +24,7 @@ Needs["Taggar`TOON`"]
 <<Taggar`TOON`
 
 data = <|"Name" -> "TOON", "Language" -> "Wolfram"|>
-ToTOON[data, "Indent" -> 4, "Delimiter" -> "\t"]
+ToTOON[data]
 (* "Name: TOON\nLanguage: Wolfram" *)
 ```
 
@@ -44,7 +44,7 @@ data = <|"context" -> <|"task" -> "Our favorite hikes together",
      "name" -> "Wildflower Loop", "distanceKm" -> 5.1, 
      "elevationGain" -> 180, "companion" -> "sam", "wasSunny" -> True|>}|>;
 
-ToTOON[data]
+ToTOON[data, "Indent" -> 4, "Delimiter" -> "\t"]
 ```
 
 which returns the following output:
@@ -64,6 +64,8 @@ hikes[3	]{id	name	distanceKm	elevationGain	companion	wasSunny}:
 ## Version log
 
 **Version 0.1.0,** *on 02 January, 2026* &mdash; Initial upload, encoder complete except key-folding. This means over 95% spec-compliance.
+
+**Version 0.1.1,** *on 06 April, 2026* &mdash; encoder is now 100% spec compliant (v3).
 
 **v0.2.0,** *expected* &mdash; Decoder implemented.
 

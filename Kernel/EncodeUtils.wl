@@ -25,21 +25,21 @@ Begin["Taggar`TOON`Private`"];
 normalise[value_] :=
 	Which[
 		value === Null, Null,
-		BooleanQ[value] || IntegerQ[value] || StringQ[value], value,
+		BooleanQ @ value || IntegerQ @ value || StringQ @ value, value,
 		value === 0., 0.,
 		MatchQ[value, _Rational],
 			ToString@*normalise @ Numerator[value] <> "/" <>
-				ToString@*normalise @ Denominator[value],
+				ToString@*normalise @ Denominator @ value,
 		MatchQ[value, _Real], If[2 value === value, Null, value],
 		MatchQ[value, _Complex], value,
-		DateObjectQ[value], DateString[value, "ISODateTime"],
-		ListQ[value], normalise /@ value,
+		DateObjectQ @ value, DateString[value, "ISODateTime"],
+		ListQ @ value, normalise /@ value,
 		(* Dataset -> list of associations *)
 		MatchQ[value, _Dataset], Normal @ value,
 		(* Quantity -> strigified *)
 		MatchQ[value, _Quantity], ToString@QuantityMagnitude[value] <> " " <>
 			QuantityUnit@value,
-		AssociationQ[value], Association @
+		AssociationQ @ value, Association @
 			KeyValueMap[
 				#1 -> normalise[#2] &,
 				value
@@ -53,7 +53,7 @@ primitiveQ[value_] :=
 		value,
 		Null | True | False | _String |
 		_Integer | _Rational | _Complex
-	] || RealValuedNumberQ[value]
+	] || RealValuedNumberQ @ value
 
 
 arrayQ = ListQ;
@@ -101,7 +101,7 @@ safeUnquotedQ[value_String, delimiter_: defaultDelimiter] :=
 			Throw[False]];
 		If[StringContainsQ[value, delimiter], Throw[False]];
 		If[StringStartsQ[value, listItemMarker], Throw[False]];
-		Throw @ True]
+		Throw[True]]
 safeUnquotedQ[_, ___] := False
 
 
@@ -139,14 +139,25 @@ encodeKeyValuePair[key_, value_, opts_, i_] :=
 		encodeValue[value, opts, i, key]]
 
 
-foldHead[expr_, depth_] :=
+foldHead[expr_, depth_, rootKey_, forbiddenSuffixes_, opts_] :=
 	Module[
-		{keys = {}, cur = expr, d = depth},
+		{keys = {}, cur = expr, d = depth, isSafe = Lookup[opts, "KeyFolding", "Off"] === "Safe", nextK, currentPath = ""},
 		
 		While[d > 0 && AssociationQ[cur] && Length[cur] == 1,
-			keys = Append[keys, First@Keys[cur]];
-			cur = First@Values[cur]; d--];
-			{StringRiffle[keys, "."], cur}]
+			nextK = First @ Keys[cur];
+			If[isSafe,
+				(* skip if the key requires quotes *)
+				If[!validUnquotedKeyQ[nextK], Break[]];
+				
+				(* skip if the folded path collides with a forbidden suffix *)
+				currentPath = If[currentPath === "", nextK, currentPath <> "." <> nextK];
+				If[MemberQ[forbiddenSuffixes, currentPath] || 
+					AnyTrue[forbiddenSuffixes, StringStartsQ[#, currentPath <> "."] &], 
+					Break[]];];
+			keys = Append[keys, nextK];
+			cur = First @ Values @ cur;
+			d--];
+		{keys, cur}]
 
 
 (* ::Text:: *)
@@ -155,8 +166,8 @@ foldHead[expr_, depth_] :=
 
 encodeHeader[key_, n_, opts_] :=
 	If[key === None,
-		"", encodeKey[key]] <>
-		"[" <> ToString@n <> 
+		"", encodeKey @ key] <>
+		"[" <> ToString @ n <> 
 			With[{d = Lookup[opts, "Delimiter", defaultDelimiter]},
 				If[d === defaultDelimiter,
 				"", d]] <> "]:"
@@ -167,7 +178,7 @@ encodeArrayContent[arr_, opts_, depth_] :=
 		{del = Lookup[opts, "Delimiter", defaultDelimiter],
 		 tabular},
 		
-		If[Length[arr] == 0, Return[]];
+		If[Length @ arr == 0, Return[]];
 		Which[
 			arrayArraysQ[arr],
 				Scan[If[AllTrue[#, primitiveQ],
@@ -187,11 +198,11 @@ encodeArrayContent[arr_, opts_, depth_] :=
 					Scan[encodeObjectAsListItem[#, opts, depth] &, arr]],
 			True,
 				Scan[Which[
-						primitiveQ[#],
+						primitiveQ @ #,
 							sowLine[listItemPrefix <> encodePrimitive[#, opts], depth],
-						objectQ[#],
+						objectQ @ #,
 							encodeObjectAsListItem[#, opts, depth],
-						arrayQ[#],
+						arrayQ @ #,
 							encodeValue[#, opts, depth, None]] &,
 					arr]]]
 
@@ -202,10 +213,10 @@ detectTabularHeader[arr_, delimiter_] :=
 		
 		If[Length[arr] < 2, Return[None]];
 		If[arr === {}, Return[None]];
-		firstKeys = Keys @ First[arr];
+		firstKeys = Keys @ First @ arr;
 		
 		Catch[Do[
-			If[Sort@Keys[obj] =!= Sort@firstKeys, Throw[None]];
+			If[Sort @ Keys[obj] =!= Sort @ firstKeys, Throw[None]];
 			If[!AllTrue[Values[obj], primitiveQ], Throw[None]],
 			{obj, Rest @ arr}];
 		Throw[firstKeys]]]
