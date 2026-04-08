@@ -27,7 +27,7 @@ encode[expr_, opts_Association] :=
 			based on the type of expressions, and each of the sub-functions
 			Sow lines. These lines are then reaped at the end *)
 			Reap[encodeValue[norm, opts, 0, None],
-				_][[2, 1]] // StringRiffle[#, "\n"] &]]
+				_][[2, 1]] // StringRiffle[#, newLine] &]]
 
 
 indent[n_] :=
@@ -55,15 +55,15 @@ encodePrimitive[expr_, opts_] :=
 			ToString[expr, InputForm],
 		MatchQ[expr, _Real],
 			With[{o = ToString @ DecimalForm[expr, Infinity]},
-				If[StringEndsQ[o, "."], o <> "0", o]],
+				If[StringEndsQ[o, dot], o <> "0", o]],
 		StringQ @ expr,
 			With[
 				{d = Lookup[opts, "Delimiter", defaultDelimiter]},
 				If[safeUnquotedQ[expr, d], expr, escapeString[expr]]],
 		MatchQ[expr, _Complex],
 			Throw @ escapeString[ToString[Re @ expr, InputForm] <>
-				If[Im @ expr >= 0, "+", ""] <>
-				ToString[Im @ expr, InputForm] <> "i"],
+				If[Im @ expr >= 0, plus, emptyString] <>
+				ToString[Im @ expr, InputForm] <> iota],
 		True,
 			ToString[expr, InputForm]
 	]
@@ -75,8 +75,8 @@ encodePrimitive[expr_, opts_] :=
 
 encodeValue[expr_?objectQ /; expr === <||>, opts_, i_, key_] :=
 	If[key === None,
-		sowLine["", i],
-		sowLine[encodeKey[key] <> ":", i]]
+		sowLine[emptyString, i],
+		sowLine[encodeKey[key] <> colon, i]]
 
 
 encodeValue[expr_?objectQ, opts_, i_, key_] :=
@@ -90,30 +90,30 @@ encodeValue[expr_?objectQ, opts_, i_, key_] :=
 				(* Safe mode skips folding if the parent key itself requires quotes *)
 				Null,
 				{foldedKeys, rest} = foldHead[expr, depth - 1, key, currentForbidden, opts];
-				foldedKey = StringRiffle[foldedKeys, "."];
-				combinedKey = If[foldedKey === "", encodeKey[key], encodeKey[key] <> "." <> foldedKey];
+				foldedKey = StringRiffle[foldedKeys, dot];
+				combinedKey = If[foldedKey === emptyString, encodeKey[key], encodeKey[key] <> dot <> foldedKey];
 				
 				(* Decrement the depth limit for children *)
 				newOpts = Append[opts, "FlattenDepth" -> Max[0, depth - 1 - Length @ foldedKeys]];
 				
 				If[primitiveQ[rest],
-					sowLine[combinedKey <> ": " <> encodePrimitive[rest, newOpts], i],
+					sowLine[combinedKey <> colon <> space <> encodePrimitive[rest, newOpts], i],
 					If[arrayQ[rest],
 						(* Forward combined key to prevent newline array breaks *)
 						encodeValue[rest, newOpts, i, combinedKey],
-						sowLine[combinedKey <> ":", i];
+						sowLine[combinedKey <> colon, i];
 						Scan[
 							With[{childKey = #[[1]], childVal = #[[2]]},
 								Block[{$ToTOONForbiddenPaths = 
 									StringDrop[#, StringLength[childKey] + 1] & /@ 
-										Select[currentForbidden, StringStartsQ[#, childKey <> "."] &]},
+										Select[currentForbidden, StringStartsQ[#, childKey <> dot] &]},
 									encodeKeyValuePair[childKey, childVal, newOpts, i + 1]]] &,
 							Normal @ rest]]];
 				Return[]]];
 		
 		(* fallback to original behaviour *)
 		If[key =!= None,
-			sowLine[encodeKey @ key <> ":", i];
+			sowLine[encodeKey @ key <> colon, i];
 			newOpts = Append[opts, "FlattenDepth" -> Max[0, depth - 1]],
 			newOpts = opts];
 		
@@ -121,7 +121,7 @@ encodeValue[expr_?objectQ, opts_, i_, key_] :=
 			With[{childKey = #[[1]], childVal = #[[2]]},
 				Block[{$ToTOONForbiddenPaths = 
 					StringDrop[#, StringLength[childKey] + 1] & /@ 
-						Select[currentForbidden, StringStartsQ[#, childKey <> "."] &]},
+						Select[currentForbidden, StringStartsQ[#, childKey <> dot] &]},
 					encodeKeyValuePair[childKey, childVal, newOpts, If[key === None, i, i + 1]]]] &,
 			Normal @ expr]]
 
@@ -136,7 +136,8 @@ encodeValue[expr_?arrayQ, opts_, i_, key_] :=
 		 delimiter = Lookup[opts, "Delimiter", defaultDelimiter]},
 		
 		If[n == 0,
-			sowLine[If[key === None, "[0]:", encodeKey[key] <> "[0]:"], i];
+			sowLine[If[key === None, bracketOpen <> "0" <> bracketClose <> colon,
+				encodeKey[key] <> bracketOpen <> "0" <> bracketClose <> colon], i];
 			Return[]];
 	
 		Which[
@@ -162,7 +163,7 @@ encodeArrayPrimitives[arr_, opts_, i_, key_] :=
 		joined = StringRiffle[encodePrimitive[#, opts] & /@ arr,
 			delimiter];
 		header = encodeHeader[key, Length @ arr, opts];
-		sowLine[header <> " " <> joined, i]
+		sowLine[header <> space <> joined, i]
 	]
 
 
@@ -183,7 +184,7 @@ encodeArrayArrays[arr_, opts_, i_, key_] :=
 					joined = StringRiffle[vals, delimiter];
 					sowLine[listItemPrefix <>
 						encodeHeader[None, Length@#, opts] <>
-						If[joined === "", "", " " <> joined],
+						If[joined === emptyString, emptyString, space <> joined],
 						i + 1]],
 				(* else, nested array, repeat *)
 				encodeValue[#, opts, i + 1, None]] &,
@@ -219,25 +220,25 @@ encodeMixedArray[arr_, opts_, i_, key_] :=
 					encodeObjectAsListItem[#, opts, i + 1],
 				arrayQ[#],
 					With[
-						{ah = "[" <> ToString@Length@# <> 
+						{ah = bracketOpen <> ToString@Length@# <> 
 							With[{d = Lookup[opts, "Delimiter", defaultDelimiter]},
 							If[d === defaultDelimiter,
-								"", d]] <> "]"},
+								emptyString, d]] <> bracketClose},
 						If[arrayPrimitivesQ[#],
 							(* inline array *)
 							joined = StringRiffle[encodePrimitive[#, opts] & /@ #, delimiter];
 							sowLine[
-								listItemPrefix <> ah <> ":" <>
-									If[joined === "", "", " " <> joined],
+								listItemPrefix <> ah <> colon <>
+									If[joined === emptyString, emptyString, space <> joined],
 								i + 1],
 							(* non-inline array *)
 							tabularFields = If[arrayObjectsQ[#],
 								detectTabularHeader[#, delimiter],
 								None];
 							sowLine[listItemPrefix <> If[tabularFields === None,
-									ah <> ":",
-									ah <> "{" <>
-									StringRiffle[tabularFields, delimiter] <> "}:"],
+									ah <> colon,
+									ah <> braceOpen <>
+									StringRiffle[tabularFields, delimiter] <> braceClose <> colon],
 								i + 1];
 							encodeArrayContent[#, opts, i + 2]]]] &,
 			arr]]
@@ -267,31 +268,31 @@ encodeObjectAsListItem[obj_, opts_, i_] :=
 		
 		Which[
 			primitiveQ[firstVal],
-				sowLine[listItemPrefix <> encodeKey[firstKey] <> ": " <>
+				sowLine[listItemPrefix <> encodeKey[firstKey] <> colon <> space <>
 						encodePrimitive[firstVal, opts], i],
 			arrayQ[firstVal],
 				If[arrayPrimitivesQ[firstVal],
 					joined = StringRiffle[encodePrimitive[#, opts] & /@ firstVal, delimiter];
 					sowLine[listItemPrefix <> encodeKey[firstKey] <> encodeHeader[None,
-						Length@firstVal, opts] <> If[joined === "", "", " " <> joined], i],
+						Length@firstVal, opts] <> If[joined === emptyString, emptyString, space <> joined], i],
 					tabularFields = If[arrayObjectsQ[firstVal],
 						detectTabularHeader[firstVal, delimiter], None];
-					sowLine[listItemPrefix <> encodeKey[firstKey] <> "[" <>
-							ToString@Length[firstVal] <> "]" <> If[tabularFields === None, ":",
-								"{" <> StringRiffle[tabularFields, delimiter] <> "}:"], i];
+					sowLine[listItemPrefix <> encodeKey[firstKey] <> bracketOpen <>
+							ToString@Length[firstVal] <> bracketClose <> If[tabularFields === None, colon,
+								braceOpen <> StringRiffle[tabularFields, delimiter] <> braceClose <> colon], i];
 					encodeArrayContent[firstVal, opts, i + 2]],
 			True,
 				sowLine[listItemPrefix, i];
 				Block[{$ToTOONForbiddenPaths = 
 						StringDrop[#, StringLength[firstKey] + 1] & /@ 
-							Select[currentForbidden, StringStartsQ[#, firstKey <> "."] &]},
+							Select[currentForbidden, StringStartsQ[#, firstKey <> dot] &]},
 					encodeKeyValuePair[firstKey, firstVal, opts, i + 1]]];
 		
 		Scan[
 			With[{childKey = #[[1]], childVal = #[[2]]},
 				Block[{$ToTOONForbiddenPaths = 
 						StringDrop[#, StringLength[childKey] + 1] & /@ 
-							Select[currentForbidden, StringStartsQ[#, childKey <> "."] &]},
+							Select[currentForbidden, StringStartsQ[#, childKey <> dot] &]},
 					encodeKeyValuePair[childKey, childVal, opts, i + 1]
 				]] &,
 			Rest[pairs]]]

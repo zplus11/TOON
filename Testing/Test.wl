@@ -53,4 +53,7 @@ t = TestReport[NotebookDirectory[] <> "ToTOON.wlt"]
 TabView[Column /@ t["ResultsByOutcome"]]
 
 
+Trace @ ToTOON[{}]
+
+
 

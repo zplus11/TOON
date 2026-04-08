@@ -23,10 +23,21 @@ listItemPrefix = "- ";
 (*Structural characters*)
 
 
+dot = ".";
 comma = ",";
 colon = ":";
 space = " ";
 pipe = "|";
+emptyString = "";
+plus = "+";
+slash = "/";
+
+
+(* ::Text:: *)
+(*Misc*)
+
+
+iota = "i";
 
 
 (* ::Text:: *)
@@ -86,7 +97,7 @@ defaultKeyFoldingDepth = Infinity;
 regexPatterns =
 	<|"structuralChars" -> "[\\[\\]{}]",
 	  "controlChars" -> "[\\n\\r\\t]",
-	  "numeric" -> "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$",
+	  "numeric" -> "[+-]?(\\d+\\.?\\d*|\\.\\d+)([eE][+-]?\\d+)?",
 	  "octal" -> "^0\\d+$",
 	  "validKey" -> "^[A-Z_][\\w.]*$",
 	  "headerLength" -> "^#?(\\d+)([|\\t])?$",

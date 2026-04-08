@@ -28,7 +28,7 @@ normalise[value_] :=
 		BooleanQ @ value || IntegerQ @ value || StringQ @ value, value,
 		value === 0., 0.,
 		MatchQ[value, _Rational],
-			ToString@*normalise @ Numerator[value] <> "/" <>
+			ToString@*normalise @ Numerator[value] <> slash <>
 				ToString@*normalise @ Denominator @ value,
 		MatchQ[value, _Real], If[2 value === value, Null, value],
 		MatchQ[value, _Complex], value,
@@ -37,7 +37,7 @@ normalise[value_] :=
 		(* Dataset -> list of associations *)
 		MatchQ[value, _Dataset], Normal @ value,
 		(* Quantity -> strigified *)
-		MatchQ[value, _Quantity], ToString@QuantityMagnitude[value] <> " " <>
+		MatchQ[value, _Quantity], ToString@QuantityMagnitude[value] <> space <>
 			QuantityUnit@value,
 		AssociationQ @ value, Association @
 			KeyValueMap[
@@ -77,7 +77,7 @@ arrayObjectsQ[_] := False
 
 
 validUnquotedKeyQ[key_String] :=
-	key =!= "" && StringMatchQ[key,
+	key =!= emptyString && StringMatchQ[key,
 		RegularExpression[regexPatterns["validKey"]],
 		IgnoreCase -> True
 	]
@@ -86,18 +86,18 @@ validUnquotedKeyQ[_] := False
 
 safeUnquotedQ[value_String, delimiter_: defaultDelimiter] :=
 	Catch[
-		If[value === "", Throw[False]];
+		If[value === emptyString, Throw[False]];
 		If[value =!= StringTrim[value], Throw[False]];
 		If[
 			MatchQ[value, literalNull | literalTrue | literalFalse],
 			Throw[False]
 		];
-		If[StringContainsQ[value, {":", "\"", "\\"}], Throw[False]];
-		If[StringMatchQ[value, RegularExpression["[+-]?(\\d+\\.?\\d*|\\.\\d+)([eE][+-]?\\d+)?"]], 
+		If[StringContainsQ[value, {colon, doubleQuote, backslash}], Throw[False]];
+		If[StringMatchQ[value, RegularExpression[regexPatterns @ "numeric"]], 
 			Throw[False]];
-		If[StringMatchQ[value, ___ ~~ RegularExpression["[\\[\\]{}]"] ~~ ___],
+		If[StringMatchQ[value, ___ ~~ RegularExpression[regexPatterns @ "structuralChars"] ~~ ___],
 			Throw[False]];
-		If[StringMatchQ[value, ___ ~~ RegularExpression["[\\n\\r\\t]"] ~~ ___],
+		If[StringMatchQ[value, ___ ~~ RegularExpression[regexPatterns @ "controlChars"] ~~ ___],
 			Throw[False]];
 		If[StringContainsQ[value, delimiter], Throw[False]];
 		If[StringStartsQ[value, listItemMarker], Throw[False]];
@@ -133,7 +133,7 @@ encodeKey[key_] :=
 encodeKeyValuePair[key_, value_, opts_, i_] :=
 	If[primitiveQ[value],
 		sowLine[
-			encodeKey[key] <> ": " <> encodePrimitive[value, opts],
+			encodeKey[key] <> colon <> space <> encodePrimitive[value, opts],
 			i
 		],
 		encodeValue[value, opts, i, key]]
@@ -141,7 +141,7 @@ encodeKeyValuePair[key_, value_, opts_, i_] :=
 
 foldHead[expr_, depth_, rootKey_, forbiddenSuffixes_, opts_] :=
 	Module[
-		{keys = {}, cur = expr, d = depth, isSafe = Lookup[opts, "KeyFolding", "Off"] === "Safe", nextK, currentPath = ""},
+		{keys = {}, cur = expr, d = depth, isSafe = Lookup[opts, "KeyFolding", "Off"] === "Safe", nextK, currentPath = emptyString},
 		
 		While[d > 0 && AssociationQ[cur] && Length[cur] == 1,
 			nextK = First @ Keys[cur];
@@ -150,10 +150,10 @@ foldHead[expr_, depth_, rootKey_, forbiddenSuffixes_, opts_] :=
 				If[!validUnquotedKeyQ[nextK], Break[]];
 				
 				(* skip if the folded path collides with a forbidden suffix *)
-				currentPath = If[currentPath === "", nextK, currentPath <> "." <> nextK];
+				currentPath = If[currentPath === emptyString, nextK, currentPath <> dot <> nextK];
 				If[MemberQ[forbiddenSuffixes, currentPath] || 
-					AnyTrue[forbiddenSuffixes, StringStartsQ[#, currentPath <> "."] &], 
-					Break[]];];
+					AnyTrue[forbiddenSuffixes, StringStartsQ[#, currentPath <> dot] &], 
+					Break[]]];
 			keys = Append[keys, nextK];
 			cur = First @ Values @ cur;
 			d--];
@@ -166,11 +166,11 @@ foldHead[expr_, depth_, rootKey_, forbiddenSuffixes_, opts_] :=
 
 encodeHeader[key_, n_, opts_] :=
 	If[key === None,
-		"", encodeKey @ key] <>
-		"[" <> ToString @ n <> 
+		emptyString, encodeKey @ key] <>
+		bracketOpen <> ToString @ n <> 
 			With[{d = Lookup[opts, "Delimiter", defaultDelimiter]},
 				If[d === defaultDelimiter,
-				"", d]] <> "]:"
+				emptyString, d]] <> bracketClose <> colon
 
 
 encodeArrayContent[arr_, opts_, depth_] :=
@@ -187,7 +187,7 @@ encodeArrayContent[arr_, opts_, depth_] :=
 						joined = StringRiffle[encodePrimitive[#, opts] & /@ #, del],
 						header = formatHeader[None, Length[#], None, del]},
 						
-						sowLine[listItemPrefix <> header <> If[joined != "", " " <> joined, ""], depth]],
+						sowLine[listItemPrefix <> header <> If[joined != emptyString, space <> joined, emptyString], depth]],
 							encodeValue[#, opts, depth, None]] &, arr],
 			arrayObjectsQ[arr],
 				tabular = detectTabularHeader[arr, del];
@@ -228,18 +228,18 @@ tabularArrayQ[arr_, delimiter_] :=
 
 formatHeader[key_, length_, fields_, delimiter_] :=
 	Module[
-		{fieldsStr = "", lengthStr},
+		{fieldsStr = emptyString, lengthStr},
 		
 		If[fields =!= None && fields =!= {},
-			fieldsStr = "{" <> StringRiffle[encodeKey /@ fields, delimiter] <> "}"];
+			fieldsStr = braceOpen <> StringRiffle[encodeKey /@ fields, delimiter] <> braceClose];
 		
 		If[delimiter =!= defaultDelimiter,
-			lengthStr = "[" <> ToString[length] <> delimiter <> "]",
-			lengthStr = "[" <> ToString[length] <> "]"];
+			lengthStr = bracketOpen <> ToString[length] <> delimiter <> bracketClose,
+			lengthStr = bracketOpen <> ToString[length] <> bracketClose];
 
 		If[key =!= None,
-			encodeKey[key] <> lengthStr <> fieldsStr <> ":",
-			lengthStr <> fieldsStr <> ":"]]
+			encodeKey[key] <> lengthStr <> fieldsStr <> colon,
+			lengthStr <> fieldsStr <> colon]]
 
 
 (* ::Section:: *)
