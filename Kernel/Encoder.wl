@@ -55,45 +55,55 @@ encodePrimitive[expr_, opts_] :=
 			ToString[expr, InputForm],
 		MatchQ[expr, _Real],
 			With[{o = ToString @ DecimalForm[expr, Infinity]},
+				(* if decimal part 0 (of the form x.), convert it 
+					to x.0 *)
 				If[StringEndsQ[o, dot], o <> "0", o]],
 		StringQ @ expr,
 			With[
 				{d = Lookup[opts, "Delimiter", defaultDelimiter]},
 				If[safeUnquotedQ[expr, d], expr, escapeString[expr]]],
-		MatchQ[expr, _Complex],
+		MatchQ[expr, _Complex], (* special treatment of complex numbers :) *)
 			Throw @ escapeString[ToString[Re @ expr, InputForm] <>
 				If[Im @ expr >= 0, plus, emptyString] <>
 				ToString[Im @ expr, InputForm] <> iota],
-		True,
+				(* Complex[a, b] -> a+bi *)
+		True, (* fallback *)
 			ToString[expr, InputForm]
 	]
+
+
+(* ::Text:: *)
+(*Below we write encodeValue which is a master function for all types of inputs.*)
 
 
 (* ::Text:: *)
 (*Objects:*)
 
 
+(* empty object *)
 encodeValue[expr_?objectQ /; expr === <||>, opts_, i_, key_] :=
 	If[key === None,
 		sowLine[emptyString, i],
 		sowLine[encodeKey[key] <> colon, i]]
 
 
+(* non-empty objects *)
 encodeValue[expr_?objectQ, opts_, i_, key_] :=
 	Module[
 		{depth = Lookup[opts, "FlattenDepth", defaultKeyFoldingDepth], foldedKeys, foldedKey, rest,
 		 delimiter = Lookup[opts, "Delimiter", defaultDelimiter], combinedKey, newOpts,
 		 currentForbidden = If[ValueQ[$ToTOONForbiddenPaths], $ToTOONForbiddenPaths, Keys[expr]]},
 		
+		(* key folding *)
 		If[key =!= None && Lookup[opts, "KeyFolding", "Off"] =!= defaultKeyFolding && depth > 1,
 			If[Lookup[opts, "KeyFolding", "Off"] === "Safe" && !validUnquotedKeyQ[key],
-				(* Safe mode skips folding if the parent key itself requires quotes *)
+				(* safe mode skips folding if the parent key itself requires quotes *)
 				Null,
 				{foldedKeys, rest} = foldHead[expr, depth - 1, key, currentForbidden, opts];
 				foldedKey = StringRiffle[foldedKeys, dot];
 				combinedKey = If[foldedKey === emptyString, encodeKey[key], encodeKey[key] <> dot <> foldedKey];
 				
-				(* Decrement the depth limit for children *)
+				(* decrease the depth limit for children *)
 				newOpts = Append[opts, "FlattenDepth" -> Max[0, depth - 1 - Length @ foldedKeys]];
 				
 				If[primitiveQ[rest],
@@ -111,7 +121,7 @@ encodeValue[expr_?objectQ, opts_, i_, key_] :=
 							Normal @ rest]]];
 				Return[]]];
 		
-		(* fallback to original behaviour *)
+		(* fallback to original behaviour: no key folding *)
 		If[key =!= None,
 			sowLine[encodeKey @ key <> colon, i];
 			newOpts = Append[opts, "FlattenDepth" -> Max[0, depth - 1]],

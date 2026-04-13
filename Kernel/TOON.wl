@@ -29,6 +29,9 @@ Get /@ {
 }
 
 
+General::badopt = "Invalid value for option `1`: `2`.";
+
+
 ClearAll @ ToTOON;
 Options[ToTOON] = {
 	"Delimiter" -> defaultDelimiter,
@@ -38,7 +41,6 @@ Options[ToTOON] = {
 };
 SyntaxInformation[ToTOON] = {"ArgumentsPattern" -> {_, OptionsPattern[]}};
 ToTOON::unsupp = "Unsupported type `2`, converting to null. Value: `1`";
-ToTOON::badopt = "Invalid value for option `1`: `2`.";
 
 ToTOON[expr_, opts : OptionsPattern[]] :=
 	Module[
@@ -77,8 +79,34 @@ Options[FromTOON] = {
 	"Strict" -> True,
 	"ExpandPaths" -> "Off"
 };
+SyntaxInformation[FromTOON] = {"ArgumentsPattern" -> {_, OptionsPattern[]}};
+FromTOON::decodeerr = "`1`";
+FromTOON::strreq = "String expected at position 1. Value: `1`";
+
 FromTOON[str_String, opts : OptionsPattern[]] :=
-	decode[str, Association @ FilterRules[{opts}, Options[FromTOON]]]
+	Module[
+		{fullOpts, indent, strict, expandPaths},
+
+		fullOpts = Association @ Merge[{Options[FromTOON], FilterRules[{opts}, Options[FromTOON]]}, Last];
+		
+		indent = fullOpts["Indent"];
+		If[!IntegerQ[indent] || indent < 1,
+			Message[FromTOON::badopt, "Indent", indent]; Return @ $Failed];
+			
+		strict = fullOpts["Strict"];
+		If[!BooleanQ[strict],
+			Message[FromTOON::badopt, "Strict", strict]; Return @ $Failed];
+			
+		expandPaths = fullOpts["ExpandPaths"];
+		If[!MemberQ[{"Off", "On"}, expandPaths], (* Adjust allowed values based on your spec *)
+			Message[FromTOON::badopt, "ExpandPaths", expandPaths]; Return @ $Failed];
+			
+		decode[str, fullOpts]
+	]
+
+FromTOON[] := (Message[FromTOON::argx, FromTOON, 0]; $Failed)
+FromTOON[expr : Except[_String], opts : OptionsPattern[]] := 
+	(Message[FromTOON::strreq, expr]; $Failed)
 
 
 (* ::Section:: *)

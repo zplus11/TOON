@@ -18,7 +18,7 @@ Begin["Taggar`TOON`Private`"];
 (*- Symbols \[RightArrow] null*)
 (*- Negative zero \[RightArrow] zero*)
 (*- Dataset \[RightArrow] Normal @ Dataset*)
-(*- Quantity \[RightArrow] String format*)
+(*- Quantity \[RightArrow] object form*)
 (*- Rational a/b -> a/b in string form*)
 
 
@@ -36,9 +36,10 @@ normalise[value_] :=
 		ListQ @ value, normalise /@ value,
 		(* Dataset -> list of associations *)
 		MatchQ[value, _Dataset], Normal @ value,
-		(* Quantity -> strigified *)
-		MatchQ[value, _Quantity], ToString@QuantityMagnitude[value] <> space <>
-			QuantityUnit@value,
+		(* Quantity -> quantity object *)
+		MatchQ[value, _Quantity], 
+			<|"Quantity" -> QuantityMagnitude[value],
+			"Unit" -> QuantityUnit[value]|>,
 		AssociationQ @ value, Association @
 			KeyValueMap[
 				#1 -> normalise[#2] &,
