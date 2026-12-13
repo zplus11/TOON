@@ -1,18 +1,16 @@
 # TOON
 
-is a WL Paclet that provides support for the TOON format in Wolfram Language. It provides two functions, namely `ToTOON` and `FromTOON`[^a] that make conversion to-and-fro TOON possible.
-
-[^a]: `FromTOON` is yet to be implemented. The paclet itself is under development and not yet stable.
+`Taggar/TOON` is a Wolfram Language paclet that provides support for the **TOON** (Token-Oriented Object Notation) format (`toon-spec: 4.4`). It provides two functions, `ToTOON` and `FromTOON`, for converting between Wolfram Language expressions and TOON text.
 
 ## Installation
 
-is as easy as running
+Install directly from the Wolfram Paclet Repository:
 
 ```mathematica
 PacletInstall["Taggar/TOON"]
 ```
 
-Once the paclet is installed, load it by running
+Once installed, load the paclet with:
 
 ```mathematica
 Needs["Taggar`TOON`"]
@@ -24,8 +22,11 @@ Needs["Taggar`TOON`"]
 <<Taggar`TOON`
 
 data = <|"Name" -> "TOON", "Language" -> "Wolfram"|>
-ToTOON[data]
+toon = ToTOON[data]
 (* "Name: TOON\nLanguage: Wolfram" *)
+
+FromTOON[toon]
+(* <|"Name" -> "TOON", "Language" -> "Wolfram"|> *)
 ```
 
 Full example:
@@ -47,9 +48,9 @@ data = <|"context" -> <|"task" -> "Our favorite hikes together",
 ToTOON[data, "Indent" -> 4, "Delimiter" -> "\t"]
 ```
 
-which returns the following output:
+which returns:
 
-```mathematica
+```text
 context:
     task: Our favorite hikes together
     location: Boulder
@@ -61,14 +62,41 @@ hikes[3	]{id	name	distanceKm	elevationGain	companion	wasSunny}:
     3	Wildflower Loop	5.1	180	sam	true
 ```
 
+## Options
+
+### `ToTOON`
+
+* `"Delimiter"` (`","` default): Document delimiter (`","`, `"\t"`, or `"|"`).
+* `"Indent"` (`2` default): Positive integer number of spaces per indentation level.
+
+### `FromTOON`
+
+* `"Indent"` (`2` default): Positive integer number of spaces per indentation level.
+* `"Strict"` (`True` default): Enables strict validation per §14 of the TOON specification. When `False`, applies the five non-strict recoveries of §14.4.
+
+## Wolfram Language Notes (§2–§4, §13)
+
+* **Host-type normalization (`ToTOON`)**:
+  * `Association` > JSON object (insertion key order preserved).
+  * `List` > JSON array.
+  * `Null`, `Missing[...]`, `Infinity`, `-Infinity`, `Indeterminate`, and unrecognized expressions > `null` (with `ToTOON::unsupp` for unsupported heads).
+  * `DateObject` > ISO 8601 string.
+  * `Dataset` > `Normal[dataset]`.
+  * `Quantity` > `<|"Quantity" -> magnitude, "Unit" -> unit|>`.
+  * `Rational` `a/b` > `"a/b"` string; `Complex` `a + b I` ? `"a+bi"` string.
+* **Numbers (`FromTOON`)**: Exact integers (including arbitrary-precision integers) decode as Wolfram `Integer`; decimal and scientific numbers decode as `Real` (or exact `Integer` when the decoded value is an exact integer within `2^53`).
+* **Strings & Keys**: Wolfram Language strings are sequences of Unicode scalar values. `Association` preserves key insertion order and stores all string keys as ordinary entries without prototype collisions.
+
 ## Version log
 
-**Version 0.1.0,** *on 02 January, 2026* &mdash; Initial upload, encoder complete except key-folding. This means over 95% spec-compliance.
+**Version 0.2.0,** *on 13 December, 2026* &mdash; Decoder (`FromTOON`) implemented; encoder and decoder updated for 100% compliance with TOON Specification v4.4 (keyed tabular form, nested field groups, comment lines, `[]` empty arrays, `\uXXXX` escapes, and full strict/non-strict validation). This update is largely written by Gemini 4 Hydrogen^[1].
 
-**Version 0.1.1,** *on 06 April, 2026* &mdash; encoder is now 100% spec compliant (v3).
+**v0.1.1,** *on 06 April, 2026* &mdash; Encoder 100% spec compliant (v3).
 
-**v0.2.0,** *expected* &mdash; Decoder implemented.
+**v0.1.0,** *on 02 January, 2026* &mdash; Initial upload, encoder complete except key-folding.
 
 ## Contributions
 
 are welcome.
+
+[^1]: I had two options: either let this stall forever because I am no longer in a capacity to try and complete it, or have an AI agent complete it for me. I chose the latter. The code is fully verified and compliant with specification v4.4.

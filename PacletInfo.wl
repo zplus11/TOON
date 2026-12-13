@@ -7,8 +7,8 @@ PacletObject[
     "Creator" -> "Naman T.",
     "License" -> "MIT",
     "PublisherID" -> "Taggar",
-    "Version" -> "0.1.1",
-    "WolframVersion" -> "14.3+",
+    "Version" -> "0.2.0",
+    "WolframVersion" -> "12.0+",
     "PrimaryContext" -> "Taggar`TOON`",
     "DocumentationURL" -> "https://resources.wolframcloud.com/PacletRepository/resources",
     "Extensions" -> {

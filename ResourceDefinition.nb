@@ -35,7 +35,7 @@ Cell["", "FileManagerTopSpacer",
  CellGroupingRules->{"SectionGrouping", 99},
  TaggingRules->{},
  CellTags->{"FileManagerCell", "FileManager-PacletFiles"},
- CellID->283055808,ExpressionUUID->"e9fdaf29-0aba-ce4e-84b0-316d9e727447"],
+ CellID->283055808,ExpressionUUID->"f8b12584-5bce-df4c-8c5f-94df8924e6dc"],
 
 Cell[CellGroupData[{
 
@@ -60,7 +60,7 @@ Cell[TextData[Cell[BoxData[
     NotebookDirectory[], "Documentation"}],
   BoxID -> "FileTreePath",
   BaseStyle->{
-   "Text"}]],ExpressionUUID->"99e59a9b-17d2-b246-b795-1ee6d6b93dac"]], \
+   "Text"}]],ExpressionUUID->"a5980a27-7e24-b648-8f9b-c10e7e976362"]], \
 "FileManagerDirectory",
  CellMargins->{{Inherited, Inherited}, {Inherited, Inherited}},
  CellGroupingRules->{"SectionGrouping", 100},
@@ -71,7 +71,7 @@ Cell[TextData[Cell[BoxData[
       TemplateBox[{}, "FileManagerDocumentationIconTemplate"]], Background -> 
      None], Inherited}, {Inherited, Inherited}},
  CellTags->{"FileManagerCell", "FileManager-PacletFiles"},
- CellID->730638251,ExpressionUUID->"b2066ac2-ec7b-fe44-91bd-a68571f9137d"],
+ CellID->730638251,ExpressionUUID->"31dc6fec-8f32-b049-bfca-6492129513c3"],
 
 Cell[CellGroupData[{
 
@@ -96,7 +96,7 @@ Cell[TextData[Cell[BoxData[
     NotebookDirectory[], "Documentation", "English"}],
   BoxID -> "FileTreePath",
   BaseStyle->{
-   "Text"}]],ExpressionUUID->"e87281ab-d88e-5644-a304-a9786310c498"]], \
+   "Text"}]],ExpressionUUID->"f7153ca6-2be5-f94d-88ec-e98d0e34b3bd"]], \
 "FileManagerDirectory",
  CellMargins->{{23 + Inherited, Inherited}, {Inherited, Inherited}},
  CellGroupingRules->{"SectionGrouping", 110},
@@ -107,7 +107,7 @@ Cell[TextData[Cell[BoxData[
       TemplateBox[{}, "FileManagerDirectoryIconTemplate"]], Background -> 
      None], Inherited}, {Inherited, Inherited}},
  CellTags->{"FileManagerCell", "FileManager-PacletFiles"},
- CellID->99250511,ExpressionUUID->"ac7cd890-d64a-594e-9d3f-ba24513c8262"],
+ CellID->99250511,ExpressionUUID->"1c2e6568-063c-1843-a2c9-054bb08183ca"],
 
 Cell[CellGroupData[{
 
@@ -132,7 +132,7 @@ Cell[TextData[Cell[BoxData[
     NotebookDirectory[], "Documentation", "English", "Guides"}],
   BoxID -> "FileTreePath",
   BaseStyle->{
-   "Text"}]],ExpressionUUID->"1cab25ff-a216-8143-93b7-54dcd2c67ec2"]], \
+   "Text"}]],ExpressionUUID->"738b2498-b996-df4c-86f9-c8a1ebe66d4d"]], \
 "FileManagerDirectory",
  CellMargins->{{46 + Inherited, Inherited}, {Inherited, Inherited}},
  CellGroupingRules->{"SectionGrouping", 120},
@@ -143,7 +143,7 @@ Cell[TextData[Cell[BoxData[
       TemplateBox[{}, "FileManagerDirectoryIconTemplate"]], Background -> 
      None], Inherited}, {Inherited, Inherited}},
  CellTags->{"FileManagerCell", "FileManager-PacletFiles"},
- CellID->152736977,ExpressionUUID->"9d788f63-e685-c841-8887-bbc349d45921"],
+ CellID->152736977,ExpressionUUID->"3baa9619-e908-3f47-938d-378b3a26a475"],
 
 Cell[BoxData[
  InterpretationBox[
@@ -167,7 +167,7 @@ Cell[BoxData[
       TemplateBox[{}, "FileManagerNBIconTemplate"]], Background -> None], 
     Inherited}, {Inherited, Inherited}},
  CellTags->{"FileManagerCell", "FileManager-PacletFiles"},
- CellID->691072897,ExpressionUUID->"8ea78d89-5835-d443-8e29-e1725f6de6a7"]
+ CellID->691072897,ExpressionUUID->"2642ce41-c464-0740-87de-92f0aedc45ad"]
 }, Closed]],
 
 Cell[CellGroupData[{
@@ -193,7 +193,7 @@ Cell[TextData[Cell[BoxData[
     NotebookDirectory[], "Documentation", "English", "ReferencePages"}],
   BoxID -> "FileTreePath",
   BaseStyle->{
-   "Text"}]],ExpressionUUID->"39ad7830-b049-c84a-81ed-90f70eb2b258"]], \
+   "Text"}]],ExpressionUUID->"ddf9049c-0273-bf4a-b769-415435e969e6"]], \
 "FileManagerDirectory",
  CellMargins->{{46 + Inherited, Inherited}, {Inherited, Inherited}},
  CellGroupingRules->{"SectionGrouping", 120},
@@ -204,7 +204,7 @@ Cell[TextData[Cell[BoxData[
       TemplateBox[{}, "FileManagerDirectoryIconTemplate"]], Background -> 
      None], Inherited}, {Inherited, Inherited}},
  CellTags->{"FileManagerCell", "FileManager-PacletFiles"},
- CellID->476403522,ExpressionUUID->"ebafbc6f-7e1a-bd46-b86b-da03dd2952eb"],
+ CellID->476403522,ExpressionUUID->"987d9b3c-2a36-5b4e-8d73-20939e3251ca"],
 
 Cell[CellGroupData[{
 
@@ -230,7 +230,7 @@ Cell[TextData[Cell[BoxData[
     "Symbols"}],
   BoxID -> "FileTreePath",
   BaseStyle->{
-   "Text"}]],ExpressionUUID->"fd9efa07-6cda-e545-83ce-21296cead97a"]], \
+   "Text"}]],ExpressionUUID->"d0d1112a-8c0c-4846-a5e1-08a6ebf66ac9"]], \
 "FileManagerDirectory",
  CellMargins->{{69 + Inherited, Inherited}, {Inherited, Inherited}},
  CellGroupingRules->{"SectionGrouping", 130},
@@ -241,7 +241,7 @@ Cell[TextData[Cell[BoxData[
       TemplateBox[{}, "FileManagerDirectoryIconTemplate"]], Background -> 
      None], Inherited}, {Inherited, Inherited}},
  CellTags->{"FileManagerCell", "FileManager-PacletFiles"},
- CellID->42621275,ExpressionUUID->"25b3262d-7c40-4e4d-9024-fdaad4879fe0"],
+ CellID->42621275,ExpressionUUID->"0d895e78-f1d6-454a-a7db-a747be1d4b0b"],
 
 Cell[BoxData[
  InterpretationBox[
@@ -267,7 +267,7 @@ Cell[BoxData[
       TemplateBox[{}, "FileManagerNBIconTemplate"]], Background -> None], 
     Inherited}, {Inherited, Inherited}},
  CellTags->{"FileManagerCell", "FileManager-PacletFiles"},
- CellID->61415604,ExpressionUUID->"ad0e5b97-e70d-464a-86c5-ca72e5d5a8e7"],
+ CellID->61415604,ExpressionUUID->"1e24406c-209b-384b-ae24-60ac4207cebf"],
 
 Cell[BoxData[
  InterpretationBox[
@@ -293,7 +293,7 @@ Cell[BoxData[
       TemplateBox[{}, "FileManagerNBIconTemplate"]], Background -> None], 
     Inherited}, {Inherited, Inherited}},
  CellTags->{"FileManagerCell", "FileManager-PacletFiles"},
- CellID->446457408,ExpressionUUID->"55d412ed-3e55-764b-94f3-f96ee2ab7f06"]
+ CellID->446457408,ExpressionUUID->"f12d267c-249f-634f-9a44-058d49ecd7ee"]
 }, Closed]]
 }, Open  ]],
 
@@ -318,7 +318,7 @@ Cell[TextData[Cell[BoxData[
     NotebookDirectory[], "Documentation", "English", "Tutorials"}],
   BoxID -> "FileTreePath",
   BaseStyle->{
-   "Text"}]],ExpressionUUID->"a3910294-5ff9-6147-a81f-a514df546e6a"]], \
+   "Text"}]],ExpressionUUID->"b5ac2b04-8471-d343-9a33-ecadd4f1e3d2"]], \
 "FileManagerDirectory",
  CellMargins->{{46 + Inherited, Inherited}, {Inherited, Inherited}},
  CellGroupingRules->{"SectionGrouping", 120},
@@ -329,7 +329,7 @@ Cell[TextData[Cell[BoxData[
       TemplateBox[{}, "FileManagerEmptyDirectoryIconTemplate"]], Background -> 
      None], Inherited}, {Inherited, Inherited}},
  CellTags->{"FileManagerCell", "FileManager-PacletFiles"},
- CellID->32792457,ExpressionUUID->"5b40f75c-dae6-1a4d-a872-c14e4a7db830"]
+ CellID->32792457,ExpressionUUID->"fe2e8b59-1d88-b04a-b329-b9b485b7f6cd"]
 }, Closed]]
 }, Open  ]],
 
@@ -356,7 +356,7 @@ Cell[TextData[Cell[BoxData[
     NotebookDirectory[], "Kernel"}],
   BoxID -> "FileTreePath",
   BaseStyle->{
-   "Text"}]],ExpressionUUID->"0baa9202-3e0b-9a48-b0ae-c71e2f34528b"]], \
+   "Text"}]],ExpressionUUID->"77450b91-eee6-aa48-8f3a-433b9154dcc2"]], \
 "FileManagerDirectory",
  CellMargins->{{Inherited, Inherited}, {Inherited, Inherited}},
  CellGroupingRules->{"SectionGrouping", 100},
@@ -367,7 +367,7 @@ Cell[TextData[Cell[BoxData[
       TemplateBox[{}, "FileManagerKernelIconTemplate"]], Background -> None], 
     Inherited}, {Inherited, Inherited}},
  CellTags->{"FileManagerCell", "FileManager-PacletFiles"},
- CellID->6669979,ExpressionUUID->"df5553d4-dfc5-b84f-8d60-090408f72ecf"],
+ CellID->6669979,ExpressionUUID->"e01b7fc8-cc74-9f43-8056-5fe2b2da8acf"],
 
 Cell[BoxData[
  InterpretationBox[
@@ -391,7 +391,7 @@ Cell[BoxData[
       TemplateBox[{}, "FileManagerWLIconTemplate"]], Background -> None], 
     Inherited}, {Inherited, Inherited}},
  CellTags->{"FileManagerCell", "FileManager-PacletFiles"},
- CellID->7062189,ExpressionUUID->"36f1803c-3d54-8c40-9033-c4cad2612258"],
+ CellID->7062189,ExpressionUUID->"5ac25861-2935-1548-b274-c4ed8b8610ab"],
 
 Cell[BoxData[
  InterpretationBox[
@@ -415,7 +415,7 @@ Cell[BoxData[
       TemplateBox[{}, "FileManagerWLIconTemplate"]], Background -> None], 
     Inherited}, {Inherited, Inherited}},
  CellTags->{"FileManagerCell", "FileManager-PacletFiles"},
- CellID->284268097,ExpressionUUID->"d883ed5f-c427-b24e-8272-275d4be427a9"],
+ CellID->284268097,ExpressionUUID->"9f930a39-4ea4-ac48-8b17-c061374df9d8"],
 
 Cell[BoxData[
  InterpretationBox[
@@ -439,7 +439,7 @@ Cell[BoxData[
       TemplateBox[{}, "FileManagerWLIconTemplate"]], Background -> None], 
     Inherited}, {Inherited, Inherited}},
  CellTags->{"FileManagerCell", "FileManager-PacletFiles"},
- CellID->60082224,ExpressionUUID->"50d1a291-4aa9-8345-a44a-ccdb711bf29d"],
+ CellID->60082224,ExpressionUUID->"4ca31eda-4cd3-5c4c-b49c-8bf8d8ad60f0"],
 
 Cell[BoxData[
  InterpretationBox[
@@ -463,7 +463,7 @@ Cell[BoxData[
       TemplateBox[{}, "FileManagerWLIconTemplate"]], Background -> None], 
     Inherited}, {Inherited, Inherited}},
  CellTags->{"FileManagerCell", "FileManager-PacletFiles"},
- CellID->199426782,ExpressionUUID->"e08e05a1-27a2-7c41-a566-3d191d6c1fba"],
+ CellID->199426782,ExpressionUUID->"1068d333-c607-244d-bdf8-7f4bef78d1d1"],
 
 Cell[BoxData[
  InterpretationBox[
@@ -487,7 +487,7 @@ Cell[BoxData[
       TemplateBox[{}, "FileManagerWLIconTemplate"]], Background -> None], 
     Inherited}, {Inherited, Inherited}},
  CellTags->{"FileManagerCell", "FileManager-PacletFiles"},
- CellID->102052180,ExpressionUUID->"826e454e-b60a-3044-9eed-8de22881bb06"],
+ CellID->102052180,ExpressionUUID->"309aafcd-d9b8-9646-8c10-31b0aa033f63"],
 
 Cell[BoxData[
  InterpretationBox[
@@ -511,7 +511,7 @@ Cell[BoxData[
       TemplateBox[{}, "FileManagerWLIconTemplate"]], Background -> None], 
     Inherited}, {Inherited, Inherited}},
  CellTags->{"FileManagerCell", "FileManager-PacletFiles"},
- CellID->61583232,ExpressionUUID->"8363186f-572e-1b42-9718-f1dd0f9cba87"],
+ CellID->61583232,ExpressionUUID->"dabea44a-8d96-7e45-9775-5b2c18f108bc"],
 
 Cell[BoxData[
  InterpretationBox[
@@ -535,7 +535,7 @@ Cell[BoxData[
       TemplateBox[{}, "FileManagerWLIconTemplate"]], Background -> None], 
     Inherited}, {Inherited, Inherited}},
  CellTags->{"FileManagerCell", "FileManager-PacletFiles"},
- CellID->549592475,ExpressionUUID->"48137546-9821-5b4e-b879-8af8dbdcfb9b"]
+ CellID->549592475,ExpressionUUID->"711a5495-3ba7-e548-908b-b31a6bbaec12"]
 }, Open  ]],
 
 Cell[BoxData[
@@ -560,7 +560,7 @@ Cell[BoxData[
       TemplateBox[{}, "FileManagerUnknownIconTemplate"]], Background -> None],
      Inherited}, {Inherited, Inherited}},
  CellTags->{"FileManagerCell", "FileManager-PacletFiles"},
- CellID->109244190,ExpressionUUID->"367ac7cd-8771-6e47-b0f1-defb27cdf990"],
+ CellID->109244190,ExpressionUUID->"14b618aa-2bd7-2c44-a848-d4277d90c0b7"],
 
 Cell[BoxData[
  InterpretationBox[
@@ -584,7 +584,7 @@ Cell[BoxData[
       TemplateBox[{}, "FileManagerPacletInfoIconTemplate"]], Background -> 
      None], Inherited}, {Inherited, Inherited}},
  CellTags->{"FileManagerCell", "FileManager-PacletFiles"},
- CellID->723290,ExpressionUUID->"00524a60-df95-b64b-b26f-03f5c305e08a"],
+ CellID->723290,ExpressionUUID->"eabb7d8a-8b94-184f-bee7-bb5be282c4dc"],
 
 Cell[BoxData[
  InterpretationBox[
@@ -608,7 +608,7 @@ Cell[BoxData[
       TemplateBox[{}, "FileManagerTXTIconTemplate"]], Background -> None], 
     Inherited}, {Inherited, Inherited}},
  CellTags->{"FileManagerCell", "FileManager-PacletFiles"},
- CellID->23336800,ExpressionUUID->"55344cd1-0b43-d44b-b3be-e6889a95d31a"],
+ CellID->23336800,ExpressionUUID->"5c03cd19-e487-fa43-92f9-809d627a5fa1"],
 
 Cell[BoxData[
  InterpretationBox[
@@ -632,7 +632,31 @@ Cell[BoxData[
       TemplateBox[{}, "FileManagerNBIconTemplate"]], Background -> None], 
     Inherited}, {Inherited, Inherited}},
  CellTags->{"FileManagerCell", "FileManager-PacletFiles"},
- CellID->421943299,ExpressionUUID->"b9b69310-181b-c94d-92ca-d3d3f6a7efb6"],
+ CellID->421943299,ExpressionUUID->"2b813fee-bd53-db45-b29b-207c85120574"],
+
+Cell[BoxData[
+ InterpretationBox[
+  TagBox[
+   TemplateBox[{"\"spec.md\"", 
+     FileNameJoin[{
+       NotebookDirectory[], "spec.md"}]},
+    "FileManagerFileOpenerTemplate"],
+   Annotation[#, 
+    DefinitionNotebookClient`TemplateCells`PackagePrivate`fileDepth[0]]& ],
+  FileNameJoin[{
+    NotebookDirectory[], "spec.md"}],
+  BoxID -> "FileTreePath",
+  BaseStyle->{"Text"}]], "FileManagerFile",
+ CellMargins->{{Inherited, Inherited}, {Inherited, Inherited}},
+ CellGroupingRules->{"SectionGrouping", 100},
+ TaggingRules->{},
+ CellFrameLabels->{{
+    Cell[
+     BoxData[
+      TemplateBox[{}, "FileManagerTXTIconTemplate"]], Background -> None], 
+    Inherited}, {Inherited, Inherited}},
+ CellTags->{"FileManagerCell", "FileManager-PacletFiles"},
+ CellID->245133848,ExpressionUUID->"a3734142-4fe4-4541-b44f-05cf7ee3c01a"],
 
 Cell[CellGroupData[{
 
@@ -657,7 +681,7 @@ Cell[TextData[Cell[BoxData[
     NotebookDirectory[], "Testing"}],
   BoxID -> "FileTreePath",
   BaseStyle->{
-   "Text"}]],ExpressionUUID->"076f4ce7-f761-7a49-9fb4-f7bc2caa273a"]], \
+   "Text"}]],ExpressionUUID->"8435bd10-10c9-324c-8a41-d16d00f514c7"]], \
 "FileManagerDirectory",
  CellMargins->{{Inherited, Inherited}, {Inherited, Inherited}},
  CellGroupingRules->{"SectionGrouping", 100},
@@ -668,7 +692,7 @@ Cell[TextData[Cell[BoxData[
       TemplateBox[{}, "FileManagerDirectoryIconTemplate"]], Background -> 
      None], Inherited}, {Inherited, Inherited}},
  CellTags->{"FileManagerCell", "FileManager-PacletFiles"},
- CellID->255014160,ExpressionUUID->"88466d0a-cd46-8e48-8ec5-f3f13e3caf72"],
+ CellID->255014160,ExpressionUUID->"36c171ef-b6c3-224e-b21c-a120007053cf"],
 
 Cell[CellGroupData[{
 
@@ -693,7 +717,7 @@ Cell[TextData[Cell[BoxData[
     NotebookDirectory[], "Testing", "fixtures"}],
   BoxID -> "FileTreePath",
   BaseStyle->{
-   "Text"}]],ExpressionUUID->"3d334819-ee4f-434e-a1d7-320735e1e214"]], \
+   "Text"}]],ExpressionUUID->"41d98c8b-1eda-4a49-bf83-bb722ff89e99"]], \
 "FileManagerDirectory",
  CellMargins->{{23 + Inherited, Inherited}, {Inherited, Inherited}},
  CellGroupingRules->{"SectionGrouping", 110},
@@ -704,7 +728,7 @@ Cell[TextData[Cell[BoxData[
       TemplateBox[{}, "FileManagerDirectoryIconTemplate"]], Background -> 
      None], Inherited}, {Inherited, Inherited}},
  CellTags->{"FileManagerCell", "FileManager-PacletFiles"},
- CellID->62429047,ExpressionUUID->"624129ca-352d-aa48-ac5b-a414d770338c"],
+ CellID->62429047,ExpressionUUID->"4d30eb40-05b5-6747-85e3-1d146e1acc5f"],
 
 Cell[CellGroupData[{
 
@@ -729,7 +753,7 @@ Cell[TextData[Cell[BoxData[
     NotebookDirectory[], "Testing", "fixtures", "decode"}],
   BoxID -> "FileTreePath",
   BaseStyle->{
-   "Text"}]],ExpressionUUID->"999fb1c4-54b4-1549-a726-10cbb7a0fc12"]], \
+   "Text"}]],ExpressionUUID->"0b9df26a-9dc7-8844-8fa8-27d527ac40c6"]], \
 "FileManagerDirectory",
  CellMargins->{{46 + Inherited, Inherited}, {Inherited, Inherited}},
  CellGroupingRules->{"SectionGrouping", 120},
@@ -740,7 +764,7 @@ Cell[TextData[Cell[BoxData[
       TemplateBox[{}, "FileManagerDirectoryIconTemplate"]], Background -> 
      None], Inherited}, {Inherited, Inherited}},
  CellTags->{"FileManagerCell", "FileManager-PacletFiles"},
- CellID->86733886,ExpressionUUID->"3c0b5200-6117-6947-ace0-c11794b594b5"],
+ CellID->86733886,ExpressionUUID->"acb9a920-7239-b243-a7ec-b6a87d6ea94e"],
 
 Cell[BoxData[
  InterpretationBox[
@@ -766,7 +790,7 @@ Cell[BoxData[
       TemplateBox[{}, "FileManagerUnknownIconTemplate"]], Background -> None],
      Inherited}, {Inherited, Inherited}},
  CellTags->{"FileManagerCell", "FileManager-PacletFiles"},
- CellID->162620145,ExpressionUUID->"3cdea7f4-1b14-a247-a0b6-6477009d6711"],
+ CellID->162620145,ExpressionUUID->"13aa0b99-9b0d-c146-8caa-640218499572"],
 
 Cell[BoxData[
  InterpretationBox[
@@ -792,7 +816,7 @@ Cell[BoxData[
       TemplateBox[{}, "FileManagerUnknownIconTemplate"]], Background -> None],
      Inherited}, {Inherited, Inherited}},
  CellTags->{"FileManagerCell", "FileManager-PacletFiles"},
- CellID->20308663,ExpressionUUID->"ae378218-dc6f-3f48-868a-13cf5de0a8d3"],
+ CellID->20308663,ExpressionUUID->"fc84f8c0-a21b-2743-94b0-bdf4cbe86f47"],
 
 Cell[BoxData[
  InterpretationBox[
@@ -818,7 +842,7 @@ Cell[BoxData[
       TemplateBox[{}, "FileManagerUnknownIconTemplate"]], Background -> None],
      Inherited}, {Inherited, Inherited}},
  CellTags->{"FileManagerCell", "FileManager-PacletFiles"},
- CellID->12013985,ExpressionUUID->"f332be5f-0c06-e548-a4af-dc439803197c"],
+ CellID->12013985,ExpressionUUID->"d0d42245-da9b-ff49-82bd-87d181d00b68"],
 
 Cell[BoxData[
  InterpretationBox[
@@ -843,7 +867,32 @@ Cell[BoxData[
       TemplateBox[{}, "FileManagerUnknownIconTemplate"]], Background -> None],
      Inherited}, {Inherited, Inherited}},
  CellTags->{"FileManagerCell", "FileManager-PacletFiles"},
- CellID->301366432,ExpressionUUID->"a4ccca3b-cbc2-4046-ac20-caee7151f058"],
+ CellID->301366432,ExpressionUUID->"63f931d2-4b6c-4b4b-bf52-44c1809e5e64"],
+
+Cell[BoxData[
+ InterpretationBox[
+  TagBox[
+   TemplateBox[{"\"comments.json\"", 
+     FileNameJoin[{
+       NotebookDirectory[], "Testing", "fixtures", "decode", 
+       "comments.json"}]},
+    "FileManagerFileOpenerTemplate"],
+   Annotation[#, 
+    DefinitionNotebookClient`TemplateCells`PackagePrivate`fileDepth[3]]& ],
+  FileNameJoin[{
+    NotebookDirectory[], "Testing", "fixtures", "decode", "comments.json"}],
+  BoxID -> "FileTreePath",
+  BaseStyle->{"Text"}]], "FileManagerFile",
+ CellMargins->{{69 + Inherited, Inherited}, {Inherited, Inherited}},
+ CellGroupingRules->{"SectionGrouping", 130},
+ TaggingRules->{},
+ CellFrameLabels->{{
+    Cell[
+     BoxData[
+      TemplateBox[{}, "FileManagerUnknownIconTemplate"]], Background -> None],
+     Inherited}, {Inherited, Inherited}},
+ CellTags->{"FileManagerCell", "FileManager-PacletFiles"},
+ CellID->131559233,ExpressionUUID->"7a9437f8-8448-5d48-a2e3-51c0fb3153ad"],
 
 Cell[BoxData[
  InterpretationBox[
@@ -868,7 +917,7 @@ Cell[BoxData[
       TemplateBox[{}, "FileManagerUnknownIconTemplate"]], Background -> None],
      Inherited}, {Inherited, Inherited}},
  CellTags->{"FileManagerCell", "FileManager-PacletFiles"},
- CellID->187078791,ExpressionUUID->"06bd1449-b670-1447-bcf7-9cd9cf8dc69a"],
+ CellID->187078791,ExpressionUUID->"f9272485-493e-ba49-a43c-3be05f5e77d0"],
 
 Cell[BoxData[
  InterpretationBox[
@@ -894,7 +943,7 @@ Cell[BoxData[
       TemplateBox[{}, "FileManagerUnknownIconTemplate"]], Background -> None],
      Inherited}, {Inherited, Inherited}},
  CellTags->{"FileManagerCell", "FileManager-PacletFiles"},
- CellID->140228608,ExpressionUUID->"cc8d5dc0-cc24-ae40-9c02-d861174ef8f8"],
+ CellID->140228608,ExpressionUUID->"525e2b7d-ac5e-c040-930b-dc79ce5368eb"],
 
 Cell[BoxData[
  InterpretationBox[
@@ -918,7 +967,7 @@ Cell[BoxData[
       TemplateBox[{}, "FileManagerUnknownIconTemplate"]], Background -> None],
      Inherited}, {Inherited, Inherited}},
  CellTags->{"FileManagerCell", "FileManager-PacletFiles"},
- CellID->28479444,ExpressionUUID->"bdb507ee-52a5-4742-90e1-b99001cb3855"],
+ CellID->28479444,ExpressionUUID->"5898bdbb-9422-bd42-8156-1a3168572e73"],
 
 Cell[BoxData[
  InterpretationBox[
@@ -942,21 +991,21 @@ Cell[BoxData[
       TemplateBox[{}, "FileManagerUnknownIconTemplate"]], Background -> None],
      Inherited}, {Inherited, Inherited}},
  CellTags->{"FileManagerCell", "FileManager-PacletFiles"},
- CellID->697541144,ExpressionUUID->"d96aae43-8438-7a42-8e30-24822960aa47"],
+ CellID->697541144,ExpressionUUID->"8c601992-69a0-1c45-a831-3a7c6004f872"],
 
 Cell[BoxData[
  InterpretationBox[
   TagBox[
-   TemplateBox[{"\"path-expansion.json\"", 
+   TemplateBox[{"\"objects-keyed.json\"", 
      FileNameJoin[{
        NotebookDirectory[], "Testing", "fixtures", "decode", 
-       "path-expansion.json"}]},
+       "objects-keyed.json"}]},
     "FileManagerFileOpenerTemplate"],
    Annotation[#, 
     DefinitionNotebookClient`TemplateCells`PackagePrivate`fileDepth[3]]& ],
   FileNameJoin[{
     NotebookDirectory[], "Testing", "fixtures", "decode", 
-    "path-expansion.json"}],
+    "objects-keyed.json"}],
   BoxID -> "FileTreePath",
   BaseStyle->{"Text"}]], "FileManagerFile",
  CellMargins->{{69 + Inherited, Inherited}, {Inherited, Inherited}},
@@ -968,7 +1017,7 @@ Cell[BoxData[
       TemplateBox[{}, "FileManagerUnknownIconTemplate"]], Background -> None],
      Inherited}, {Inherited, Inherited}},
  CellTags->{"FileManagerCell", "FileManager-PacletFiles"},
- CellID->159440306,ExpressionUUID->"1fff4d70-6b45-5344-8d58-49f4e573eedc"],
+ CellID->160291956,ExpressionUUID->"389c9450-d3d9-2f4b-ac0c-e6fe054cb8d5"],
 
 Cell[BoxData[
  InterpretationBox[
@@ -993,7 +1042,7 @@ Cell[BoxData[
       TemplateBox[{}, "FileManagerUnknownIconTemplate"]], Background -> None],
      Inherited}, {Inherited, Inherited}},
  CellTags->{"FileManagerCell", "FileManager-PacletFiles"},
- CellID->166644661,ExpressionUUID->"0e40151f-b122-f042-9228-42c965bab6b0"],
+ CellID->166644661,ExpressionUUID->"bb2291f5-7284-2646-87bb-ccd015a07765"],
 
 Cell[BoxData[
  InterpretationBox[
@@ -1018,7 +1067,7 @@ Cell[BoxData[
       TemplateBox[{}, "FileManagerUnknownIconTemplate"]], Background -> None],
      Inherited}, {Inherited, Inherited}},
  CellTags->{"FileManagerCell", "FileManager-PacletFiles"},
- CellID->95548036,ExpressionUUID->"012fea15-4ee6-a743-b38b-af30037714e8"],
+ CellID->95548036,ExpressionUUID->"ac0704e1-f5bf-2e42-940f-0e8910ec39da"],
 
 Cell[BoxData[
  InterpretationBox[
@@ -1044,7 +1093,7 @@ Cell[BoxData[
       TemplateBox[{}, "FileManagerUnknownIconTemplate"]], Background -> None],
      Inherited}, {Inherited, Inherited}},
  CellTags->{"FileManagerCell", "FileManager-PacletFiles"},
- CellID->6159675,ExpressionUUID->"8684369c-573e-f243-a29b-bad0f839158a"],
+ CellID->6159675,ExpressionUUID->"43afcd67-1302-eb4d-b0c3-be83e4468dfa"],
 
 Cell[BoxData[
  InterpretationBox[
@@ -1069,7 +1118,7 @@ Cell[BoxData[
       TemplateBox[{}, "FileManagerUnknownIconTemplate"]], Background -> None],
      Inherited}, {Inherited, Inherited}},
  CellTags->{"FileManagerCell", "FileManager-PacletFiles"},
- CellID->48744370,ExpressionUUID->"faccf043-2d85-234c-9f62-ad4bf3863001"]
+ CellID->48744370,ExpressionUUID->"7e57cc80-3aed-ff4d-89f6-46e78bd9c8cc"]
 }, Closed]],
 
 Cell[CellGroupData[{
@@ -1095,7 +1144,7 @@ Cell[TextData[Cell[BoxData[
     NotebookDirectory[], "Testing", "fixtures", "encode"}],
   BoxID -> "FileTreePath",
   BaseStyle->{
-   "Text"}]],ExpressionUUID->"e2b6df70-beb3-124d-bf67-cb91639b8735"]], \
+   "Text"}]],ExpressionUUID->"610396a6-34b0-514e-bc27-64ab48185197"]], \
 "FileManagerDirectory",
  CellMargins->{{46 + Inherited, Inherited}, {Inherited, Inherited}},
  CellGroupingRules->{"SectionGrouping", 120},
@@ -1106,7 +1155,7 @@ Cell[TextData[Cell[BoxData[
       TemplateBox[{}, "FileManagerDirectoryIconTemplate"]], Background -> 
      None], Inherited}, {Inherited, Inherited}},
  CellTags->{"FileManagerCell", "FileManager-PacletFiles"},
- CellID->226681652,ExpressionUUID->"fd3b185d-1a75-aa43-9e0c-8f0b980c7f6b"],
+ CellID->226681652,ExpressionUUID->"54e28a8f-fa3e-1d45-8aae-672cb8788f4a"],
 
 Cell[BoxData[
  InterpretationBox[
@@ -1132,7 +1181,7 @@ Cell[BoxData[
       TemplateBox[{}, "FileManagerUnknownIconTemplate"]], Background -> None],
      Inherited}, {Inherited, Inherited}},
  CellTags->{"FileManagerCell", "FileManager-PacletFiles"},
- CellID->343443637,ExpressionUUID->"ee6d31e3-bb28-d944-85ab-f928efb6bc6d"],
+ CellID->343443637,ExpressionUUID->"d9e0e20e-a4f7-bd4c-ad0d-df41ce195c6f"],
 
 Cell[BoxData[
  InterpretationBox[
@@ -1158,7 +1207,7 @@ Cell[BoxData[
       TemplateBox[{}, "FileManagerUnknownIconTemplate"]], Background -> None],
      Inherited}, {Inherited, Inherited}},
  CellTags->{"FileManagerCell", "FileManager-PacletFiles"},
- CellID->20362670,ExpressionUUID->"3ee6a44f-f7e6-fd48-9abf-3b428a3f1eb9"],
+ CellID->20362670,ExpressionUUID->"ee0c5bd9-0fe7-2d4a-8021-1a5412c8b1e3"],
 
 Cell[BoxData[
  InterpretationBox[
@@ -1184,7 +1233,7 @@ Cell[BoxData[
       TemplateBox[{}, "FileManagerUnknownIconTemplate"]], Background -> None],
      Inherited}, {Inherited, Inherited}},
  CellTags->{"FileManagerCell", "FileManager-PacletFiles"},
- CellID->24665849,ExpressionUUID->"844ce559-ecf1-b144-8c34-048b670349f5"],
+ CellID->24665849,ExpressionUUID->"5c050b24-c727-4040-b21c-635af0cde135"],
 
 Cell[BoxData[
  InterpretationBox[
@@ -1210,7 +1259,7 @@ Cell[BoxData[
       TemplateBox[{}, "FileManagerUnknownIconTemplate"]], Background -> None],
      Inherited}, {Inherited, Inherited}},
  CellTags->{"FileManagerCell", "FileManager-PacletFiles"},
- CellID->52290236,ExpressionUUID->"dafdd3e4-0087-a246-b3c4-1bcf4227e47c"],
+ CellID->52290236,ExpressionUUID->"3534216d-e412-3242-beae-00f410ef5547"],
 
 Cell[BoxData[
  InterpretationBox[
@@ -1235,32 +1284,7 @@ Cell[BoxData[
       TemplateBox[{}, "FileManagerUnknownIconTemplate"]], Background -> None],
      Inherited}, {Inherited, Inherited}},
  CellTags->{"FileManagerCell", "FileManager-PacletFiles"},
- CellID->150815329,ExpressionUUID->"f90ec7b7-c408-a545-9e2c-dbd1c829b659"],
-
-Cell[BoxData[
- InterpretationBox[
-  TagBox[
-   TemplateBox[{"\"key-folding.json\"", 
-     FileNameJoin[{
-       NotebookDirectory[], "Testing", "fixtures", "encode", 
-       "key-folding.json"}]},
-    "FileManagerFileOpenerTemplate"],
-   Annotation[#, 
-    DefinitionNotebookClient`TemplateCells`PackagePrivate`fileDepth[3]]& ],
-  FileNameJoin[{
-    NotebookDirectory[], "Testing", "fixtures", "encode", "key-folding.json"}],
-  BoxID -> "FileTreePath",
-  BaseStyle->{"Text"}]], "FileManagerFile",
- CellMargins->{{69 + Inherited, Inherited}, {Inherited, Inherited}},
- CellGroupingRules->{"SectionGrouping", 130},
- TaggingRules->{},
- CellFrameLabels->{{
-    Cell[
-     BoxData[
-      TemplateBox[{}, "FileManagerUnknownIconTemplate"]], Background -> None],
-     Inherited}, {Inherited, Inherited}},
- CellTags->{"FileManagerCell", "FileManager-PacletFiles"},
- CellID->39294313,ExpressionUUID->"36511ce1-b08e-e944-8176-50724de5849a"],
+ CellID->150815329,ExpressionUUID->"f6e6087d-67b5-8d42-bb43-1215c182431a"],
 
 Cell[BoxData[
  InterpretationBox[
@@ -1284,7 +1308,33 @@ Cell[BoxData[
       TemplateBox[{}, "FileManagerUnknownIconTemplate"]], Background -> None],
      Inherited}, {Inherited, Inherited}},
  CellTags->{"FileManagerCell", "FileManager-PacletFiles"},
- CellID->140133961,ExpressionUUID->"0ab97e7d-480b-424a-9c2b-a364e749bd39"],
+ CellID->140133961,ExpressionUUID->"c8bd0c21-b60b-7245-a52f-e99b975017db"],
+
+Cell[BoxData[
+ InterpretationBox[
+  TagBox[
+   TemplateBox[{"\"objects-keyed.json\"", 
+     FileNameJoin[{
+       NotebookDirectory[], "Testing", "fixtures", "encode", 
+       "objects-keyed.json"}]},
+    "FileManagerFileOpenerTemplate"],
+   Annotation[#, 
+    DefinitionNotebookClient`TemplateCells`PackagePrivate`fileDepth[3]]& ],
+  FileNameJoin[{
+    NotebookDirectory[], "Testing", "fixtures", "encode", 
+    "objects-keyed.json"}],
+  BoxID -> "FileTreePath",
+  BaseStyle->{"Text"}]], "FileManagerFile",
+ CellMargins->{{69 + Inherited, Inherited}, {Inherited, Inherited}},
+ CellGroupingRules->{"SectionGrouping", 130},
+ TaggingRules->{},
+ CellFrameLabels->{{
+    Cell[
+     BoxData[
+      TemplateBox[{}, "FileManagerUnknownIconTemplate"]], Background -> None],
+     Inherited}, {Inherited, Inherited}},
+ CellTags->{"FileManagerCell", "FileManager-PacletFiles"},
+ CellID->321925343,ExpressionUUID->"92c9c9b9-2162-104d-af63-188e6e116df1"],
 
 Cell[BoxData[
  InterpretationBox[
@@ -1309,7 +1359,7 @@ Cell[BoxData[
       TemplateBox[{}, "FileManagerUnknownIconTemplate"]], Background -> None],
      Inherited}, {Inherited, Inherited}},
  CellTags->{"FileManagerCell", "FileManager-PacletFiles"},
- CellID->99073892,ExpressionUUID->"438703ca-45b2-774d-9d89-052868ead4cb"],
+ CellID->99073892,ExpressionUUID->"676e561f-7d15-4043-9e39-9b3603b9888e"],
 
 Cell[BoxData[
  InterpretationBox[
@@ -1334,9 +1384,81 @@ Cell[BoxData[
       TemplateBox[{}, "FileManagerUnknownIconTemplate"]], Background -> None],
      Inherited}, {Inherited, Inherited}},
  CellTags->{"FileManagerCell", "FileManager-PacletFiles"},
- CellID->34029531,ExpressionUUID->"f8333649-62d1-8d4c-be18-af586b5179f8"]
+ CellID->34029531,ExpressionUUID->"46570948-ca20-764c-8eda-77949c6beb5f"]
 }, Closed]]
 }, Closed]],
+
+Cell[BoxData[
+ InterpretationBox[
+  TagBox[
+   TemplateBox[{"\"fixtures.schema.json\"", 
+     FileNameJoin[{
+       NotebookDirectory[], "Testing", "fixtures.schema.json"}]},
+    "FileManagerFileOpenerTemplate"],
+   Annotation[#, 
+    DefinitionNotebookClient`TemplateCells`PackagePrivate`fileDepth[1]]& ],
+  FileNameJoin[{
+    NotebookDirectory[], "Testing", "fixtures.schema.json"}],
+  BoxID -> "FileTreePath",
+  BaseStyle->{"Text"}]], "FileManagerFile",
+ CellMargins->{{23 + Inherited, Inherited}, {Inherited, Inherited}},
+ CellGroupingRules->{"SectionGrouping", 110},
+ TaggingRules->{},
+ CellFrameLabels->{{
+    Cell[
+     BoxData[
+      TemplateBox[{}, "FileManagerUnknownIconTemplate"]], Background -> None],
+     Inherited}, {Inherited, Inherited}},
+ CellTags->{"FileManagerCell", "FileManager-PacletFiles"},
+ CellID->462029133,ExpressionUUID->"50cf0519-5109-9849-8107-939cbb47888c"],
+
+Cell[BoxData[
+ InterpretationBox[
+  TagBox[
+   TemplateBox[{"\"FromTOON.wlt\"", 
+     FileNameJoin[{
+       NotebookDirectory[], "Testing", "FromTOON.wlt"}]},
+    "FileManagerFileOpenerTemplate"],
+   Annotation[#, 
+    DefinitionNotebookClient`TemplateCells`PackagePrivate`fileDepth[1]]& ],
+  FileNameJoin[{
+    NotebookDirectory[], "Testing", "FromTOON.wlt"}],
+  BoxID -> "FileTreePath",
+  BaseStyle->{"Text"}]], "FileManagerFile",
+ CellMargins->{{23 + Inherited, Inherited}, {Inherited, Inherited}},
+ CellGroupingRules->{"SectionGrouping", 110},
+ TaggingRules->{},
+ CellFrameLabels->{{
+    Cell[
+     BoxData[
+      TemplateBox[{}, "FileManagerWLIconTemplate"]], Background -> None], 
+    Inherited}, {Inherited, Inherited}},
+ CellTags->{"FileManagerCell", "FileManager-PacletFiles"},
+ CellID->114313728,ExpressionUUID->"58074ef1-4253-124d-8412-e04e3e9b2edb"],
+
+Cell[BoxData[
+ InterpretationBox[
+  TagBox[
+   TemplateBox[{"\"README.md\"", 
+     FileNameJoin[{
+       NotebookDirectory[], "Testing", "README.md"}]},
+    "FileManagerFileOpenerTemplate"],
+   Annotation[#, 
+    DefinitionNotebookClient`TemplateCells`PackagePrivate`fileDepth[1]]& ],
+  FileNameJoin[{
+    NotebookDirectory[], "Testing", "README.md"}],
+  BoxID -> "FileTreePath",
+  BaseStyle->{"Text"}]], "FileManagerFile",
+ CellMargins->{{23 + Inherited, Inherited}, {Inherited, Inherited}},
+ CellGroupingRules->{"SectionGrouping", 110},
+ TaggingRules->{},
+ CellFrameLabels->{{
+    Cell[
+     BoxData[
+      TemplateBox[{}, "FileManagerTXTIconTemplate"]], Background -> None], 
+    Inherited}, {Inherited, Inherited}},
+ CellTags->{"FileManagerCell", "FileManager-PacletFiles"},
+ CellID->1103474,ExpressionUUID->"eac6e43c-320c-e641-a8d0-6f6c6a47e717"],
 
 Cell[BoxData[
  InterpretationBox[
@@ -1350,7 +1472,7 @@ Cell[BoxData[
   FileNameJoin[{
     NotebookDirectory[], "Testing", "Test.wl"}],
   BoxID -> "FileTreePath",
-  BaseStyle->{"Text"}]], "FileManagerFile",
+  BaseStyle->{"Text"}]], "FileManagerFile", "Excluded",
  CellMargins->{{23 + Inherited, Inherited}, {Inherited, Inherited}},
  CellGroupingRules->{"SectionGrouping", 110},
  TaggingRules->{},
@@ -1360,7 +1482,7 @@ Cell[BoxData[
       TemplateBox[{}, "FileManagerWLIconTemplate"]], Background -> None], 
     Inherited}, {Inherited, Inherited}},
  CellTags->{"FileManagerCell", "FileManager-PacletFiles"},
- CellID->338027558,ExpressionUUID->"a6c97c2a-f383-1a4c-9481-fbc3491f73af"],
+ CellID->338027558,ExpressionUUID->"f73df32f-59bc-9444-927b-b6395215f3eb"],
 
 Cell[BoxData[
  InterpretationBox[
@@ -1384,14 +1506,14 @@ Cell[BoxData[
       TemplateBox[{}, "FileManagerWLIconTemplate"]], Background -> None], 
     Inherited}, {Inherited, Inherited}},
  CellTags->{"FileManagerCell", "FileManager-PacletFiles"},
- CellID->56130275,ExpressionUUID->"dead0283-bf6e-8a47-8df0-66da11ec9e20"]
+ CellID->56130275,ExpressionUUID->"0df14276-19e9-0148-b04f-3769a1f4aebd"]
 }, Open  ]],
 
 Cell["", "FileManagerBottomSpacer",
  CellGroupingRules->{"SectionGrouping", 100},
  TaggingRules->{},
  CellTags->{"FileManagerCell", "FileManager-PacletFiles"},
- CellID->367826087,ExpressionUUID->"7db61cd2-6556-4448-8265-441f586265da"]
+ CellID->367826087,ExpressionUUID->"891fac06-7e64-3d4b-8fee-ad2127c3a28a"]
 }, Open  ]]
 }, Open  ]],
 
@@ -1597,10 +1719,177 @@ examples on the webpage for the resource.", "MoreInfoText"], Background ->
  CellTags->{"Details", "TemplateCellGroup"},
  CellID->280804237,ExpressionUUID->"dd596e8f-face-b249-aef0-616e72cda83b"],
 
-Cell["Additional information about the paclet.", "Notes",
+Cell["\<\
+Supports keyed tabular objects, nested field groups, comment stripping, [] \
+empty arrays, and \\uXXXX Unicode escaping, verified against all 564 official \
+TOON test fixtures and 90 Wolfram Language unit tests.\
+\>", "Notes",
  TaggingRules->{},
+ CellChangeTimes->{4.0061439565102806`*^9},
  CellTags->"DefaultContent",
- CellID->741278932,ExpressionUUID->"37ae3b63-ba3a-f34b-9873-9e6dd90337ba"]
+ CellID->741278932,ExpressionUUID->"37ae3b63-ba3a-f34b-9873-9e6dd90337ba"],
+
+Cell[TextData[{
+ "Validates indentation, header syntax, duplicate keys, blank-line spans, and \
+array counts/widths in ",
+ Cell[BoxData[
+  RowBox[{"\"\<Strict\>\"", "->", 
+   TagBox[
+    ButtonBox[
+     StyleBox["True", "SymbolsRefLink",
+      ShowStringCharacters->True,
+      FontFamily->"Source Sans Pro"],
+     BaseStyle->Dynamic[
+       FEPrivate`If[
+        CurrentValue["MouseOver"], {
+        "Link", FontColor -> RGBColor[0.8549, 0.39608, 0.1451]}, {"Link"}]],
+     ButtonData->"paclet:ref/True",
+     ContentPadding->False],
+    MouseAppearanceTag["LinkHand"]]}]], "InlineFormula",
+  FontFamily->"Source Sans Pro",ExpressionUUID->
+  "b7d6d07c-5f47-fc4f-8bd9-ab19a01d578f"],
+ " mode, with spec-defined recoveries when ",
+ Cell[BoxData[
+  RowBox[{"\"\<Strict\>\"", "->", 
+   TagBox[
+    ButtonBox[
+     StyleBox["False", "SymbolsRefLink",
+      ShowStringCharacters->True,
+      FontFamily->"Source Sans Pro"],
+     BaseStyle->Dynamic[
+       FEPrivate`If[
+        CurrentValue["MouseOver"], {
+        "Link", FontColor -> RGBColor[0.8549, 0.39608, 0.1451]}, {"Link"}]],
+     ButtonData->"paclet:ref/False",
+     ContentPadding->False],
+    MouseAppearanceTag["LinkHand"]]}]], "InlineFormula",
+  FontFamily->"Source Sans Pro",ExpressionUUID->
+  "18fd11e6-7723-3248-b9e8-d8fd4df656f2"],
+ "."
+}], "Notes",
+ TaggingRules->{},
+ CellChangeTimes->{{4.0061439939345512`*^9, 4.006144007532381*^9}},
+ CellID->147557985,ExpressionUUID->"77d582f6-c175-7d4c-b3a3-380ea017c9e5"],
+
+Cell[TextData[{
+ "Automatically normalizes ",
+ Cell[BoxData[
+  TagBox[
+   ButtonBox[
+    StyleBox["Association", "SymbolsRefLink",
+     ShowStringCharacters->True,
+     FontFamily->"Source Sans Pro"],
+    BaseStyle->Dynamic[
+      FEPrivate`If[
+       CurrentValue["MouseOver"], {
+       "Link", FontColor -> RGBColor[0.8549, 0.39608, 0.1451]}, {"Link"}]],
+    ButtonData->"paclet:ref/Association",
+    ContentPadding->False],
+   MouseAppearanceTag["LinkHand"]]], "InlineFormula",
+  FontFamily->"Source Sans Pro",ExpressionUUID->
+  "d975d03d-8ef5-8f4b-8a95-01446c16cee8"],
+ ", ",
+ Cell[BoxData[
+  TagBox[
+   ButtonBox[
+    StyleBox["Dataset", "SymbolsRefLink",
+     ShowStringCharacters->True,
+     FontFamily->"Source Sans Pro"],
+    BaseStyle->Dynamic[
+      FEPrivate`If[
+       CurrentValue["MouseOver"], {
+       "Link", FontColor -> RGBColor[0.8549, 0.39608, 0.1451]}, {"Link"}]],
+    ButtonData->"paclet:ref/Dataset",
+    ContentPadding->False],
+   MouseAppearanceTag["LinkHand"]]], "InlineFormula",
+  FontFamily->"Source Sans Pro",ExpressionUUID->
+  "1a6af634-6c53-204d-bfbc-dedd72170cc4"],
+ ", ",
+ Cell[BoxData[
+  TagBox[
+   ButtonBox[
+    StyleBox["DateObject", "SymbolsRefLink",
+     ShowStringCharacters->True,
+     FontFamily->"Source Sans Pro"],
+    BaseStyle->Dynamic[
+      FEPrivate`If[
+       CurrentValue["MouseOver"], {
+       "Link", FontColor -> RGBColor[0.8549, 0.39608, 0.1451]}, {"Link"}]],
+    ButtonData->"paclet:ref/DateObject",
+    ContentPadding->False],
+   MouseAppearanceTag["LinkHand"]]], "InlineFormula",
+  FontFamily->"Source Sans Pro",ExpressionUUID->
+  "ce07453e-4ace-ae43-bb8d-063d7e62c725"],
+ ", ",
+ Cell[BoxData[
+  TagBox[
+   ButtonBox[
+    StyleBox["Quantity", "SymbolsRefLink",
+     ShowStringCharacters->True,
+     FontFamily->"Source Sans Pro"],
+    BaseStyle->Dynamic[
+      FEPrivate`If[
+       CurrentValue["MouseOver"], {
+       "Link", FontColor -> RGBColor[0.8549, 0.39608, 0.1451]}, {"Link"}]],
+    ButtonData->"paclet:ref/Quantity",
+    ContentPadding->False],
+   MouseAppearanceTag["LinkHand"]]], "InlineFormula",
+  FontFamily->"Source Sans Pro",ExpressionUUID->
+  "ca5aa190-7fba-f947-80c6-e119e593dbec"],
+ ", ",
+ Cell[BoxData[
+  TagBox[
+   ButtonBox[
+    StyleBox["Rational", "SymbolsRefLink",
+     ShowStringCharacters->True,
+     FontFamily->"Source Sans Pro"],
+    BaseStyle->Dynamic[
+      FEPrivate`If[
+       CurrentValue["MouseOver"], {
+       "Link", FontColor -> RGBColor[0.8549, 0.39608, 0.1451]}, {"Link"}]],
+    ButtonData->"paclet:ref/Rational",
+    ContentPadding->False],
+   MouseAppearanceTag["LinkHand"]]], "InlineFormula",
+  FontFamily->"Source Sans Pro",ExpressionUUID->
+  "043f4766-c552-3a40-94ce-92d5e4b0e56b"],
+ ", ",
+ Cell[BoxData[
+  TagBox[
+   ButtonBox[
+    StyleBox["Complex", "SymbolsRefLink",
+     ShowStringCharacters->True,
+     FontFamily->"Source Sans Pro"],
+    BaseStyle->Dynamic[
+      FEPrivate`If[
+       CurrentValue["MouseOver"], {
+       "Link", FontColor -> RGBColor[0.8549, 0.39608, 0.1451]}, {"Link"}]],
+    ButtonData->"paclet:ref/Complex",
+    ContentPadding->False],
+   MouseAppearanceTag["LinkHand"]]], "InlineFormula",
+  FontFamily->"Source Sans Pro",ExpressionUUID->
+  "0beca625-694e-8140-a468-d92e642c5ee0"],
+ ", ",
+ Cell[BoxData[
+  TagBox[
+   ButtonBox[
+    StyleBox["Missing", "SymbolsRefLink",
+     ShowStringCharacters->True,
+     FontFamily->"Source Sans Pro"],
+    BaseStyle->Dynamic[
+      FEPrivate`If[
+       CurrentValue["MouseOver"], {
+       "Link", FontColor -> RGBColor[0.8549, 0.39608, 0.1451]}, {"Link"}]],
+    ButtonData->"paclet:ref/Missing",
+    ContentPadding->False],
+   MouseAppearanceTag["LinkHand"]]], "InlineFormula",
+  FontFamily->"Source Sans Pro",ExpressionUUID->
+  "65185718-5b2f-f844-8bb3-403ceb856402"],
+ ", and non-finite numbers while preserving key insertion order and full \
+round-trip fidelity."
+}], "Notes",
+ TaggingRules->{},
+ CellChangeTimes->{{4.0061439731888885`*^9, 4.006143988958065*^9}},
+ CellID->173299193,ExpressionUUID->"0a5ca628-f6cb-5042-aebc-37bef64d49a1"]
 }, Open  ]],
 
 Cell[CellGroupData[{
@@ -1806,7 +2095,7 @@ Cell[BoxData[
    RowBox[{"NotebookDirectory", "[", "]"}], "]"}], ";"}]], "Input", "Excluded",
  TaggingRules->{},
  InitializationCell->True,
- CellLabel->"In[5]:=",
+ CellLabel->"In[1]:=",
  CellID->264453224,ExpressionUUID->"418a8308-d677-764e-a7ca-c77b38d1aca6"],
 
 Cell[BoxData[
@@ -1815,7 +2104,7 @@ Cell[BoxData[
   ";"}]], "Input", "Excluded",
  TaggingRules->{},
  InitializationCell->True,
- CellLabel->"In[6]:=",
+ CellLabel->"In[2]:=",
  CellID->814364577,ExpressionUUID->"84b8047e-8d5d-2049-a86e-29434a8f7451"]
 }, Open  ]],
 
@@ -1840,18 +2129,18 @@ Cell[BoxData[
     RowBox[{"2.9", " ", 
      SuperscriptBox["10", "3"]}]}], "}"}]}]], "Input",
  TaggingRules->{},
- CellLabel->"In[7]:=",
+ CellLabel->"In[3]:=",
  CellID->98529758,ExpressionUUID->"594b4a2c-6851-744e-957a-8697440ee5c3"],
 
 Cell[BoxData[
  RowBox[{"{", 
   RowBox[{"\<\"1\"\>", ",", "\<\"two\"\>", ",", "\<\"3.14\"\>", 
-   ",", "\<\"null\"\>", ",", "\<\"true\"\>", ",", "\<\"2900.0\"\>"}], 
+   ",", "\<\"null\"\>", ",", "\<\"true\"\>", ",", "\<\"2900\"\>"}], 
   "}"}]], "Output",
  TaggingRules->{},
- CellChangeTimes->{3.976353598414837*^9},
- CellLabel->"Out[7]=",
- CellID->924182124,ExpressionUUID->"7eecfc8b-3442-4147-8ca6-5a8deae8d21c"]
+ CellChangeTimes->{3.976353598414837*^9, 4.006144018017643*^9},
+ CellLabel->"Out[3]=",
+ CellID->538115860,ExpressionUUID->"e43cc793-ef5b-1a42-afae-9494a5379387"]
 }, Open  ]],
 
 Cell[CellGroupData[{
@@ -1860,14 +2149,14 @@ Cell[BoxData[
  RowBox[{
   RowBox[{"Range", "[", "5", "]"}], "//", "ToTOON"}]], "Input",
  TaggingRules->{},
- CellLabel->"In[8]:=",
+ CellLabel->"In[4]:=",
  CellID->1322208,ExpressionUUID->"ebc1ee7c-6302-cd4d-91cb-a4719e430b71"],
 
 Cell[BoxData["\<\"[5]: 1,2,3,4,5\"\>"], "Output",
  TaggingRules->{},
- CellChangeTimes->{3.976353599659458*^9},
- CellLabel->"Out[8]=",
- CellID->41138607,ExpressionUUID->"66d0b659-58b3-2540-a92f-1133c4b58318"]
+ CellChangeTimes->{3.976353599659458*^9, 4.0061440195258713`*^9},
+ CellLabel->"Out[4]=",
+ CellID->383363814,ExpressionUUID->"b6881b70-18c8-7240-bdb5-eac963deaba3"]
 }, Open  ]],
 
 Cell[CellGroupData[{
@@ -1879,14 +2168,94 @@ Cell[BoxData[
     RowBox[{"{", 
      RowBox[{"1", ",", "2"}], "}"}]}], "}"}], "//", "ToTOON"}]], "Input",
  TaggingRules->{},
- CellLabel->"In[9]:=",
+ CellLabel->"In[5]:=",
  CellID->244983550,ExpressionUUID->"1cc27ea3-8b98-c740-8906-4b257ec1f586"],
 
 Cell[BoxData["\<\"[3]:\\n  - a\\n  - b\\n  - [2]: 1,2\"\>"], "Output",
  TaggingRules->{},
- CellChangeTimes->{3.976353600883545*^9},
- CellLabel->"Out[9]=",
- CellID->34973171,ExpressionUUID->"2bb3810e-1164-834e-8085-7c4f24f157b7"]
+ CellChangeTimes->{3.976353600883545*^9, 4.0061440203580494`*^9},
+ CellLabel->"Out[5]=",
+ CellID->253356549,ExpressionUUID->"6a037a37-3b67-1e4d-86ec-1d5ea93e59e2"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "\t", "ExampleDelimiter",ExpressionUUID->
+   "d2dc78e4-16ac-de49-aef0-dfd44c749403"],
+  $Line = 0; Null]], "ExampleDelimiter",
+ TaggingRules->{},
+ CellID->420117936,ExpressionUUID->"7d082bfb-60d7-9c45-bc71-11fa5f3e0802"],
+
+Cell["Do round trips between TOON format and WL expressions:", "Text",
+ TaggingRules->{},
+ CellChangeTimes->{{4.0061440542667274`*^9, 4.006144064623207*^9}},
+ CellID->14796357,ExpressionUUID->"b09d8cf8-3d95-084d-8612-df5fb08126cd"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"ToTOON", "/@", 
+  RowBox[{"{", 
+   RowBox[{"1", ",", "\"\<two\>\"", ",", "3.14", ",", "Null", ",", "True", ",", 
+    RowBox[{"2.9", " ", 
+     SuperscriptBox["10", "3"]}]}], "}"}]}]], "Input",
+ TaggingRules->{},
+ CellLabel->"In[12]:=",
+ CellID->107369146,ExpressionUUID->"d32e358f-472a-584e-82c7-5d18d1298db9"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"\<\"1\"\>", ",", "\<\"two\"\>", ",", "\<\"3.14\"\>", 
+   ",", "\<\"null\"\>", ",", "\<\"true\"\>", ",", "\<\"2900\"\>"}], 
+  "}"}]], "Output",
+ TaggingRules->{},
+ CellChangeTimes->{4.0061440689662704`*^9, 4.0061441286524754`*^9},
+ CellLabel->"Out[12]=",
+ CellID->1898015,ExpressionUUID->"86772421-aa9f-fa47-a475-df88295b8416"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"FromTOON", "/@", "%"}]], "Input",
+ TaggingRules->{},
+ CellChangeTimes->{{4.0061440696845016`*^9, 4.0061440717115746`*^9}},
+ CellLabel->"In[13]:=",
+ CellID->111987602,ExpressionUUID->"5bfe3652-56f0-5241-b559-ee877992cb2d"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+  "1", ",", "\<\"two\"\>", ",", "3.14`", ",", "Null", ",", "True", ",", 
+   "2900"}], "}"}]], "Output",
+ TaggingRules->{},
+ CellChangeTimes->{4.006144072278387*^9, 4.006144129485136*^9},
+ CellLabel->"Out[13]=",
+ CellID->247860252,ExpressionUUID->"d12637e5-a543-1349-853c-8b6db594b8cd"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"%", "==", 
+  RowBox[{"{", 
+   RowBox[{"1", ",", "\"\<two\>\"", ",", "3.14", ",", "Null", ",", "True", ",", 
+    RowBox[{"2.9", " ", 
+     SuperscriptBox["10", "3"]}]}], "}"}]}]], "Input",
+ TaggingRules->{},
+ CellChangeTimes->{{4.0061440779264774`*^9, 4.006144078569313*^9}, {
+  4.0061441308833504`*^9, 4.0061441312624893`*^9}},
+ CellLabel->"In[14]:=",
+ CellID->92234098,ExpressionUUID->"627672c8-ceb3-2e46-b04c-304882ce7b5b"],
+
+Cell[BoxData["True"], "Output",
+ TaggingRules->{},
+ CellChangeTimes->{4.0061440789629383`*^9, 4.0061441317167664`*^9},
+ CellLabel->"Out[14]=",
+ CellID->707746605,ExpressionUUID->"45d71af3-e19c-2c4e-8b29-0771d97e16e6"]
+}, Open  ]]
 }, Open  ]]
 }, Open  ]],
 
@@ -1912,14 +2281,14 @@ Cell[BoxData[
   "]"}]], "Input",
  TaggingRules->{},
  CellChangeTimes->{{3.975577504963972*^9, 3.975577533486288*^9}},
- CellLabel->"In[10]:=",
+ CellLabel->"In[6]:=",
  CellID->381603403,ExpressionUUID->"9904361f-bc23-e34e-b01d-ce47d227be99"],
 
 Cell[BoxData["\<\"Paclet: TOON\\nSymbol: ToTOON\"\>"], "Output",
  TaggingRules->{},
- CellChangeTimes->{3.9763537332445183`*^9},
- CellLabel->"Out[10]=",
- CellID->194537617,ExpressionUUID->"3efea835-daed-8d4f-860c-11a6c0364e11"]
+ CellChangeTimes->{3.9763537332445183`*^9, 4.0061440238519*^9},
+ CellLabel->"Out[6]=",
+ CellID->10611917,ExpressionUUID->"65050d87-f879-2841-8903-9e821ba7375d"]
 }, Open  ]],
 
 Cell[CellGroupData[{
@@ -1942,14 +2311,14 @@ Cell[BoxData[
    "}"}], "]"}]], "Input",
  TaggingRules->{},
  CellChangeTimes->{{3.975577687041172*^9, 3.9755777494709435`*^9}},
- CellLabel->"In[11]:=",
+ CellLabel->"In[7]:=",
  CellID->508062372,ExpressionUUID->"1442d9b9-e99f-ac4b-93d7-3989afb5a059"],
 
-Cell[BoxData["\<\"[2]{x,y,z}:\\n  10,3,0.0\\n  x,1,2.3\"\>"], "Output",
+Cell[BoxData["\<\"[2]{x,y,z}:\\n  10,3,0\\n  x,1,2.3\"\>"], "Output",
  TaggingRules->{},
- CellChangeTimes->{3.976353734675091*^9},
- CellLabel->"Out[11]=",
- CellID->32985,ExpressionUUID->"42b331da-3bbf-fc45-94ad-f2a16800f622"]
+ CellChangeTimes->{3.976353734675091*^9, 4.006144026208952*^9},
+ CellLabel->"Out[7]=",
+ CellID->17302895,ExpressionUUID->"0551ffc8-47eb-d946-b74b-dc5c745aa8e6"]
 }, Open  ]],
 
 Cell[CellGroupData[{
@@ -1970,16 +2339,26 @@ Cell[BoxData[
    "}"}], "]"}]], "Input",
  TaggingRules->{},
  CellChangeTimes->{{3.9755777875608234`*^9, 3.9755777953263264`*^9}},
- CellLabel->"In[12]:=",
+ CellLabel->"In[8]:=",
  CellID->239888865,ExpressionUUID->"11229e85-91e9-9943-be62-469fc2f0f772"],
 
-Cell[BoxData["\<\"[2]:\\n  - x: 10\\n    z: 0.0\\n  - x: x\\n    t: \
-2.3\"\>"], "Output",
+Cell[BoxData["\<\"[2]:\\n  - x: 10\\n    z: 0\\n  - x: x\\n    t: 2.3\"\>"], \
+"Output",
  TaggingRules->{},
- CellChangeTimes->{3.9763537357635136`*^9},
- CellLabel->"Out[12]=",
- CellID->428128244,ExpressionUUID->"70970cd5-f586-974e-9ff5-cb76fd504586"]
+ CellChangeTimes->{3.9763537357635136`*^9, 4.006144029879244*^9},
+ CellLabel->"Out[8]=",
+ CellID->350279769,ExpressionUUID->"f7c7d675-6234-e047-b78c-20943e33dc34"]
 }, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "\t", "ExampleDelimiter",ExpressionUUID->
+   "83020c30-eb89-9242-9445-153ca3157f23"],
+  $Line = 0; Null]], "ExampleDelimiter",
+ TaggingRules->{},
+ CellID->395472970,ExpressionUUID->"df72836f-8a8e-dd42-8ba2-ad60a7b54aa1"],
 
 Cell["Date objects:", "Text",
  TaggingRules->{},
@@ -1993,15 +2372,26 @@ Cell[BoxData[
   RowBox[{"DateObject", "[", "]"}], "//", "ToTOON"}]], "Input",
  TaggingRules->{},
  CellChangeTimes->{{3.975578266735607*^9, 3.9755782969972954`*^9}},
- CellLabel->"In[13]:=",
+ CellLabel->"In[15]:=",
  CellID->510036453,ExpressionUUID->"dd3bda2a-bcc6-b54f-8e02-37e1a53711cd"],
 
-Cell[BoxData["\<\"\\\"2026-01-02T19:42:18\\\"\"\>"], "Output",
+Cell[BoxData["\<\"\\\"2026-12-13T14:49:02\\\"\"\>"], "Output",
  TaggingRules->{},
- CellChangeTimes->{3.9763537383702316`*^9},
- CellLabel->"Out[13]=",
- CellID->484843011,ExpressionUUID->"8ea4a1e8-a2ec-4f49-afe9-dc7c37c4e999"]
+ CellChangeTimes->{3.9763537383702316`*^9, 4.0061441421962585`*^9},
+ CellLabel->"Out[15]=",
+ CellID->295835313,ExpressionUUID->"c138c7d6-befb-2142-82d7-5bd1c73c6ced"]
+}, Open  ]]
 }, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "\t", "ExampleDelimiter",ExpressionUUID->
+   "8dd4f5ee-d32b-2249-b924-47de0bd77f95"],
+  $Line = 0; Null]], "ExampleDelimiter",
+ TaggingRules->{},
+ CellID->329978535,ExpressionUUID->"0c2b238a-02c9-b44c-8ac6-a66ebdc80ece"],
 
 Cell["Datasets:", "Text",
  TaggingRules->{},
@@ -2028,15 +2418,26 @@ Cell[BoxData[
  TaggingRules->{},
  CellChangeTimes->{{3.975578491111349*^9, 3.9755785201372375`*^9}, {
   3.976353713469948*^9, 3.976353741961506*^9}},
- CellLabel->"In[15]:=",
+ CellLabel->"In[16]:=",
  CellID->20237734,ExpressionUUID->"d03efe21-fc75-fb48-bf79-605a2f347d75"],
 
 Cell[BoxData["\<\"[2]{x,y}:\\n  1,1\\n  -1,-1\"\>"], "Output",
  TaggingRules->{},
- CellChangeTimes->{3.976353742619055*^9},
- CellLabel->"Out[15]=",
- CellID->660679666,ExpressionUUID->"04057861-b3ba-2a4a-b03d-718ea1c36c8c"]
+ CellChangeTimes->{3.976353742619055*^9, 4.0061441523952675`*^9},
+ CellLabel->"Out[16]=",
+ CellID->203250621,ExpressionUUID->"37c1246f-e3c8-0049-b629-bbf5fb99f774"]
+}, Open  ]]
 }, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[Cell[
+  "\t", "ExampleDelimiter",ExpressionUUID->
+   "76ca7f02-1054-5743-9cec-16fef7327855"],
+  $Line = 0; Null]], "ExampleDelimiter",
+ TaggingRules->{},
+ CellID->174897943,ExpressionUUID->"91108f6d-c49c-f949-988a-53d4e59e1aa5"],
 
 Cell["A full example:", "Text",
  TaggingRules->{},
@@ -2091,7 +2492,7 @@ Cell[BoxData[
  TaggingRules->{},
  CellChangeTimes->{{3.975577885952217*^9, 3.9755779005771084`*^9}, {
   3.976353673193775*^9, 3.9763536807741127`*^9}},
- CellLabel->"In[16]:=",
+ CellLabel->"In[17]:=",
  CellID->317146516,ExpressionUUID->"8a3d2fc5-db40-164f-b718-75d08c443117"],
 
 Cell[BoxData["\<\"context:\\n  task: Our favorite hikes together\\n  \
@@ -2101,9 +2502,10 @@ ana,luis,sam\\nhikes[3]{id,name,distanceKm,elevationGain,companion,wasSunny}:\
 Overlook,9.2,540,luis,false\\n  3,Wildflower Loop,5.1,180,sam,true\"\>"], \
 "Output",
  TaggingRules->{},
- CellChangeTimes->{3.976353745347233*^9},
- CellLabel->"Out[16]=",
- CellID->28878930,ExpressionUUID->"03856a9a-d6d2-3e4b-ae16-f17096f57c9a"]
+ CellChangeTimes->{3.976353745347233*^9, 4.0061441570017643`*^9},
+ CellLabel->"Out[17]=",
+ CellID->219515016,ExpressionUUID->"931c4818-9f20-f047-980d-be6bf35273e9"]
+}, Open  ]]
 }, Open  ]]
 }, Open  ]]
 }, Open  ]],
@@ -2893,8 +3295,9 @@ Cell[TextData[{
    "Wolfram Language Version"},
  CellID->389299396,ExpressionUUID->"2c87a9c3-0dfb-4848-b730-5bdf4c1e7595"],
 
-Cell["14.3+", "Text",
+Cell["12.0+", "Text",
  TaggingRules->{},
+ CellChangeTimes->{{4.006144170332489*^9, 4.006144171074932*^9}},
  CellID->97006043,ExpressionUUID->"2b2240f2-ef7c-8547-86e2-4e34655e9496"]
 }, Open  ]],
 
@@ -3724,7 +4127,8 @@ Cell[BoxData[
      TagBox[GridBox[{
         {
          TemplateBox[{
-           CheckboxBox[False, {False, "WLSystemSymbols"}], "\" \"", 
+           CheckboxBox["WLSystemSymbols", {False, "WLSystemSymbols"}], 
+           "\" \"", 
            StyleBox[
             TemplateBox[{"\"Wolfram Language built-in symbols\"", 
               TemplateBox[{"DisclosuresWLSystemSymbols", 
@@ -3780,7 +4184,7 @@ WRb0/FzUFzMRk4q+SN01ifnObyvfqbA="},
  CellTags->{
   "CheckboxCell", "Disclosures-WLSystemSymbols", "WLSystemSymbols", 
    "WLSystemSymbols-Checkboxes"},
- CellID->116768616,ExpressionUUID->"4ea72220-8675-b548-a76a-9093620d8ed8"],
+ CellID->116768616,ExpressionUUID->"e1feb009-25ea-364f-81e2-4b35bb7f0124"],
 
 Cell[BoxData[
  TagBox[GridBox[{
@@ -3885,8 +4289,8 @@ the following:\n\[FilledSmallSquare] Modifies OS settings\n\
                    FrameMargins -> 20, FrameStyle -> GrayLevel[0.9], 
                    RoundingRadius -> 5, ImageSize -> {
                     Scaled[0.65], Automatic}]], "MoreInfoText", Deletable -> 
-                 True, 
-                 CellTags -> {"SectionMoreInfoDisclosuresOSConfiguration"}, 
+                 True, CellTags -> {
+                  "SectionMoreInfoDisclosuresOSConfiguration"}, 
                  CellMargins -> {{66, 66}, {15, 15}}], 
                 HoldComplete[
                  EvaluationCell[]], "Click for more information"}, 
@@ -4089,8 +4493,6 @@ VWeCv4ZGlsoq/qgbksacmcXTxC1nIgX8="},
 }, Open  ]]
 }, Open  ]],
 
-Cell[CellGroupData[{
-
 Cell[TextData[{
  "Author Notes",
  Cell[BoxData[
@@ -4120,23 +4522,7 @@ that are otherwise beyond the scope of the paclet documentation.",
  TaggingRules->{"TemplateGroupName" -> "Author Notes"},
  DefaultNewCellStyle->"Text",
  CellTags->{"Author Notes", "TemplateCellGroup"},
- CellID->427099699,ExpressionUUID->"c33aa233-32b8-574f-a22d-c827cc7cf1f1"],
-
-Cell["\<\
-This paclet is under development and invites contributions. In particular, \
-the decoder is yet to be implemented.\
-\>", "Text",
- TaggingRules->{},
- CellEventActions->{Inherited, {"KeyDown", "\t"} :> Replace[SelectionMove[
-       SelectedNotebook[], After, Cell]; NotebookFind[
-       SelectedNotebook[], "TabNext", Next, CellTags, AutoScroll -> True, 
-       WrapAround -> True], Blank[NotebookSelection] :> SelectionMove[
-       SelectedNotebook[], All, CellContents, AutoScroll -> True]], 
-   PassEventsDown -> False, PassEventsUp -> False},
- CellChangeTimes->{{3.9763538681748695`*^9, 3.9763538895909767`*^9}},
- CellTags->{"DefaultContent", "TabNext"},
- CellID->3773185,ExpressionUUID->"dd861552-64e3-474b-a7a2-564415708690"]
-}, Open  ]]
+ CellID->427099699,ExpressionUUID->"c33aa233-32b8-574f-a22d-c827cc7cf1f1"]
 }, Open  ]]
 },
 WindowSize->{1024.5, Automatic},
@@ -4202,28 +4588,29 @@ Fu6DuJJG2H9mK2QZ3X1Y8rjKVdsLU11Qbnfn/Mae/TiO1RZHs2bny+6Vwq5Sfi8TnHKi+1+K4NOh"]\
   "AutoUpdate" -> True, 
   "PacletBuildData" -> {
    "LastBuiltArchive" -> 
-    "D:\\m\\Taggar\\TOON\\build\\Taggar__TOON-0.1.1.paclet", "FileHashes" -> 
+    "D:\\m\\Taggar\\TOON\\build\\Taggar__TOON-0.2.0.paclet", "FileHashes" -> 
     ByteArray[CompressedData["
-1:eJwBvgJB/SFib1JiAQAAALECAAA4Qzp4nHOU0g1WcclPLs1NzStJLMnMz9N3
+1:eJwB3AIj/SFib1JiAQAAAM8CAAA4Qzp4nHOU0Q1WcclPLs1NzStJLMnMz9N3
 zUvPySzO0HcvzUxJLdYP8ff308tLcmTSDWYLzi8tSk712XPKJiOpr4oHKBKS
-WJSeWuKjZdyw9pm4galusBJ2wzzzUlIr9OMN9JLTipGMKmbxy89LRZjja77/
-sO6sxEzdYDV85hSnpoOkiuON8Zg1udtU7/8iDT/dYA1izNJLT83DY9pbjToB
-3adPzHWDLbCbFpSallqUmpecGpCYDgy24MrcpPycYn23ovxcLEF46fF8U+W1
-OREIC+5a1qyTTJUq1Q02I8mCkHwsxj/wO2Qmz6pohTCe+W2uIMNBjyrdYC3s
-xgenJhYlZ0DCxBQSU6l4wsNl3f+zZY4svqSYhy/mmw+tcVjZNtlQN1iTSPOK
-M/EYt7K06pfY3LkuusG6xBiXlpmak1KsV56Dx8hzOQcPf5TdpagbbEKMkZkg
-2je1JDElsSQRv8laoa+P+gf/CdEN1iPGZHjqN8JjJkNOhf2ZByW+RJpZXpRZ
-kqqXk5+cjcfMi9aTnlzwa2fVDVbHYWZBak4ONKsbEYjwq7f0ZyTu0nPSDdYm
-aBjcx+Z4DPTQninwselROu4oxzSQQKaP3coVHriBC+hhYe/UorzUHH3n/Lzi
-kkSQTpQY9Zn4+WJp5qPHegi9CBFBqF6X1OT8lNQiNJ17Z/Do2XDPtEHoRIiI
-ougMLcnMQbc34ix7Xji3tDNCN0IEZq9rHjZ7l21f+e/7rjM5CJ0IEVEUndjs
-FWUuNNPexcqL0I0Q4YPq9szLLEHTtvLzq63fbc9JIGVUuAhMG7g4Q9X2/uZx
-y/c3GooR2hAi/FBt2Fy5WLVYzP7tBDuEPoQIb0Bick5qiWdeWj6arsdGIu7P
-3l9AciRCRBCiyzcxLzMttbgEf77e+OQh09fKCEsAbcmxPlGoZoc=
+WJSeWuKjZdyw9pm4galusBJ2wzzzUlIr9OMN9JLTipGMKmbxy89LRZjDuFXX
+bXHmGjPdYDV85hSnpoOkiuON8Zh1YFfKX/kmD2bdYA1izNJLT83DY9pbjToB
+3adPzHWDLbCbFpSallqUmpecGpCYDgy24MrcpPycYn23ovxcLEGoqV0ROT/4
+HQPCggerjgVuXxZhqRtsRpIFIflYjF9aZWT0f0KXIsL4KScTWT7c5vfTDdbC
+bnxwamJRcgYkTEwhMZWKJzwqjU41qL//7kWKefhiXu5k96mJk+yidYM1iTSv
+OBOPcY89VrydrB5ioRusS4xxaZmpOSnFeuU5eIwUb7+fcyNaOE032IQYIzNB
+tG9qSWJKYkkifpM3RK69+mCqpKhusB4xJsNTvxEeM9cKq/BaPDurQqSZ5UWZ
+Jal6OfnJ2XjMvGg96ckFv3ZW3WB1HGYWpObkQLO6EYEIv3pLf0biLj0nogwz
+JmBYWsnXpM+svqG6wdoEDYMHnzkeAz20Zwp8bHqUTpKBlngM5HZ/u37BK94K
+3AkS00ACRdK9RUtWKG0usNYNFvZOLcpLzdF3zs8rLkkE6URJbz6Swf6rtr2x
+SkHoRYgIQvW6pCbnp6QWoels6+Jz/tIxqRKhEyEiiqIztCQzB93etM1PtS02
+L5VAiii4CMxe1zxs9j4K+uCVkbbIFaETISKKohObvZdk2HevrjW0ROhGiPBB
+dXvmZZagaVv5+dXW77bnkJyLEIFpAxe2qNoErAtSG9K7dBDaECL8UG3YXLlY
+tVjM/u0EO4Q+hAhvQGJyTmqJZ15aPpquvhfW9+x7JuQhdCFEBCG6fBPzMtNS
+i0vwlzomv7nT512o1QQAO43o5gsNYFk=
       "]]}},
 CreateCellID->True,
 DynamicEvaluationTimeout->60,
-FrontEndVersion->"14.3 for Microsoft Windows (64-bit) (July 8, 2025)",
+FrontEndVersion->"15.0 for Microsoft Windows (64-bit) (May 19, 2026)",
 StyleDefinitions->Notebook[{
    Cell[
     StyleData[StyleDefinitions -> "Default.nb"]], 
@@ -4624,7 +5011,8 @@ VX/aMEEQzrerjFhhelYAzofFB3r8AgApYdcE
                 MouseAppearanceTag["LinkHand"]]}}, 
              GridBoxAlignment -> {
               "Columns" -> {{Left}}, "Rows" -> {{Center}}}, AutoDelete -> 
-             False, GridBoxItemSize -> {
+             False, 
+             GridBoxItemSize -> {
               "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
              GridBoxSpacings -> {"Columns" -> {{0.4}}}], "Grid"], 
            DynamicModuleValues :> {}]}, 
@@ -6329,7 +6717,6 @@ Repository\""}, "PrettyTooltipTemplate"], Annotation[
                     "ShowProgress" -> True]]), 
                    DefinitionNotebookClient`ButtonCodeID[
                    850153740503147579]]& , 
-                  
                   "\"Submit your paclet to the Wolfram Language Paclet \
 Repository\"", True}, "OrangeButtonTemplate"]]], StandardForm], Evaluator -> 
              "System", SingleEvaluation -> True]}}, 
@@ -7048,7 +7435,6 @@ dUs5PEh+6Sx+hd/B9HrmkqVGkvD4AQCmgKFd
           FaceForm[
            RGBColor[0.86667, 0.066667, 0.]]], 
          StyleBox[{
-           
            FilledCurveBox[{{{1, 4, 3}, {0, 1, 0}, {1, 3, 3}, {0, 1, 0}, {1, 3,
              3}, {0, 1, 0}, {1, 3, 3}}}, {{{17., 3.5}, {17., 
             3.223860000000002}, {16.776139999999998`, 3.}, {16.5, 3.}, {4.5, 
@@ -9831,18 +10217,18 @@ FpG1n6WfSeLb27c2Volz+/dhBxtxrIPL2Ar/oQtZg16JsQ879Gyxx3vEuygx
         ReleaseHold[#3], 
         Appearance -> {
          "Default" -> 
-          Image[RawArray["UnsignedInteger8",{{{255, 255, 255, 255}, {0, 0, 0, 
-             255}, {255, 255, 255, 255}}, {{0, 0, 0, 255}, {0, 0, 0, 0}, {0, 
+          Image[RawArray["UnsignedInteger8", {{{255, 255, 255, 255}, {0, 0, 0,
+              255}, {255, 255, 255, 255}}, {{0, 0, 0, 255}, {0, 0, 0, 0}, {0, 
              0, 0, 255}}, {{255, 255, 255, 255}, {0, 0, 0, 255}, {255, 255, 
              255, 255}}}], "Byte", ColorSpace -> "RGB", 
             ImageResolution -> {72, 72}, Interleaving -> True], "Hover" -> 
-          Image[RawArray["UnsignedInteger8",{{{255, 255, 255, 255}, {0, 0, 0, 
-             255}, {255, 255, 255, 255}}, {{0, 0, 0, 255}, {0, 0, 0, 0}, {0, 
+          Image[RawArray["UnsignedInteger8", {{{255, 255, 255, 255}, {0, 0, 0,
+              255}, {255, 255, 255, 255}}, {{0, 0, 0, 255}, {0, 0, 0, 0}, {0, 
              0, 0, 255}}, {{255, 255, 255, 255}, {0, 0, 0, 255}, {255, 255, 
              255, 255}}}], "Byte", ColorSpace -> "RGB", 
             ImageResolution -> {72, 72}, Interleaving -> True], "Pressed" -> 
-          Image[RawArray["UnsignedInteger8",{{{255, 255, 255, 255}, {0, 0, 0, 
-             255}, {255, 255, 255, 255}}, {{0, 0, 0, 255}, {0, 0, 0, 0}, {0, 
+          Image[RawArray["UnsignedInteger8", {{{255, 255, 255, 255}, {0, 0, 0,
+              255}, {255, 255, 255, 255}}, {{0, 0, 0, 255}, {0, 0, 0, 0}, {0, 
              0, 0, 255}}, {{255, 255, 255, 255}, {0, 0, 0, 255}, {255, 255, 
              255, 255}}}], "Byte", ColorSpace -> "RGB", 
             ImageResolution -> {72, 72}, Interleaving -> True]}, Method -> 
@@ -9865,18 +10251,18 @@ FpG1n6WfSeLb27c2Volz+/dhBxtxrIPL2Ar/oQtZg16JsQ879Gyxx3vEuygx
           GrayLevel[1.]}, "Highlighted"], ButtonFunction :> Null, 
         Appearance -> {
          "Default" -> 
-          Image[RawArray["UnsignedInteger8",{{{255, 255, 255, 255}, {0, 0, 0, 
-             255}, {255, 255, 255, 255}}, {{0, 0, 0, 255}, {0, 0, 0, 0}, {0, 
+          Image[RawArray["UnsignedInteger8", {{{255, 255, 255, 255}, {0, 0, 0,
+              255}, {255, 255, 255, 255}}, {{0, 0, 0, 255}, {0, 0, 0, 0}, {0, 
              0, 0, 255}}, {{255, 255, 255, 255}, {0, 0, 0, 255}, {255, 255, 
              255, 255}}}], "Byte", ColorSpace -> "RGB", 
             ImageResolution -> {72, 72}, Interleaving -> True], "Hover" -> 
-          Image[RawArray["UnsignedInteger8",{{{255, 255, 255, 255}, {0, 0, 0, 
-             255}, {255, 255, 255, 255}}, {{0, 0, 0, 255}, {0, 0, 0, 0}, {0, 
+          Image[RawArray["UnsignedInteger8", {{{255, 255, 255, 255}, {0, 0, 0,
+              255}, {255, 255, 255, 255}}, {{0, 0, 0, 255}, {0, 0, 0, 0}, {0, 
              0, 0, 255}}, {{255, 255, 255, 255}, {0, 0, 0, 255}, {255, 255, 
              255, 255}}}], "Byte", ColorSpace -> "RGB", 
             ImageResolution -> {72, 72}, Interleaving -> True], "Pressed" -> 
-          Image[RawArray["UnsignedInteger8",{{{255, 255, 255, 255}, {0, 0, 0, 
-             255}, {255, 255, 255, 255}}, {{0, 0, 0, 255}, {0, 0, 0, 0}, {0, 
+          Image[RawArray["UnsignedInteger8", {{{255, 255, 255, 255}, {0, 0, 0,
+              255}, {255, 255, 255, 255}}, {{0, 0, 0, 255}, {0, 0, 0, 0}, {0, 
              0, 0, 255}}, {{255, 255, 255, 255}, {0, 0, 0, 255}, {255, 255, 
              255, 255}}}], "Byte", ColorSpace -> "RGB", 
             ImageResolution -> {72, 72}, Interleaving -> True]}, Method -> 
@@ -10618,6 +11004,7 @@ RefreshNotebookPacletFiles[RSNB`nbo, RSNB`cell]]]],
                     AttachCell[RSNB`cell, 
                     Cell[
                     BoxData[
+                    
                     TemplateBox[{
                     "\"The specified directory is not a valid paclet \
 directory.\""}, "PacletDirectoryChooserErrorTemplate"]], "AttachedMessage"], 
@@ -11182,8 +11569,8 @@ AsyncronousResourceInformationUpdates = False,
                     DefinitionNotebookClient`$ButtonCodeID = 
                     6868734704988570353; 
                     DefinitionNotebookClient`CheckForUpdates[RSNB`nb$, 
-                    ReleaseHold[DefinitionNotebookClient`$ButtonCode = 
-                    HoldForm[
+                    ReleaseHold[
+                    DefinitionNotebookClient`$ButtonCode = HoldForm[
                     
                     PacletResource`DefinitionNotebook`\
 RefreshNotebookPacletFiles[RSNB`nbo, RSNB`cell]]]], 
@@ -11363,8 +11750,7 @@ AsyncronousResourceInformationUpdates = False,
                     CurrentValue[
                     RSNB`nb$, {TaggingRules, "CompatibilityTest"}]], 
                     "KernelSession"]; Needs["DefinitionNotebookClient`"], 
-                    Annotation[
-                    DefinitionNotebookClient`$ButtonCodeID = 
+                    Annotation[DefinitionNotebookClient`$ButtonCodeID = 
                     6868734704988570353; 
                     DefinitionNotebookClient`CheckForUpdates[RSNB`nb$, 
                     ReleaseHold[
@@ -12168,7 +12554,7 @@ GRPf1sw3cDj8VSOm/5G9w5vAHXKt3IZQ/0HDoQHBFwFFwBcEHxR9zQlGcP3o
    Cell[
     StyleData["AttachedMessage"], Deletable -> True, 
     CellMargins -> {{60, 40}, {15, 5}}]}, Visible -> False, FrontEndVersion -> 
-  "14.3 for Microsoft Windows (64-bit) (July 8, 2025)", StyleDefinitions -> 
+  "15.0 for Microsoft Windows (64-bit) (May 19, 2026)", StyleDefinitions -> 
   "PrivateStylesheetFormatting.nb"],
 ExpressionUUID->"203a0c65-ec73-9a43-8bc7-aee76774a91c"
 ]

@@ -35,16 +35,15 @@ General::badopt = "Invalid value for option `1`: `2`.";
 ClearAll @ ToTOON;
 Options[ToTOON] = {
 	"Delimiter" -> defaultDelimiter,
-	"Indent" -> defaultIndentation,
-	"KeyFolding" -> defaultKeyFolding,
-	"FlattenDepth" -> defaultKeyFoldingDepth
+	"Indent" -> defaultIndentation
 };
 SyntaxInformation[ToTOON] = {"ArgumentsPattern" -> {_, OptionsPattern[]}};
 ToTOON::unsupp = "Unsupported type `2`, converting to null. Value: `1`";
+ToTOON::encodeerr = "`1`";
 
 ToTOON[expr_, opts : OptionsPattern[]] :=
 	Module[
-		{assoc, delim, indent, keyfolding, depth},
+		{assoc, delim, indent},
 		
 		If[expr === None, Message[ToTOON::argx, ToTOON, 0]; Return @ $Failed];
 		assoc = Association @ FilterRules[{opts}, Options[ToTOON]];
@@ -58,26 +57,15 @@ ToTOON[expr_, opts : OptionsPattern[]] :=
 		If[!IntegerQ[indent] || indent < 1,
 			Message[ToTOON::badopt, "Indent", indent];
 			Return[$Failed]];
-		
-		keyfolding = Lookup[assoc, "KeyFolding", defaultKeyFolding];
-		If[!MemberQ[{"Off", "Safe"}, keyfolding],
-			Message[ToTOON::badopt, "KeyFolding", keyfolding];
-			Return[$Failed]];
-		
-		depth = Lookup[assoc, "FlattenDepth", defaultKeyFoldingDepth];
-		If[!MatchQ[depth, _Integer | Infinity] || depth < 0,
-			Message[ToTOON::badopt, "FlattenDepth", depth];
-			Return[$Failed]];
 			
-		encode[expr, assoc]]
+		Catch[encode[expr, assoc]]]
 ToTOON[] := (Message[ToTOON::argx, ToTOON]; $Failed)
 
 
 ClearAll @ FromTOON
 Options[FromTOON] = {
 	"Indent" -> defaultIndentation,
-	"Strict" -> True,
-	"ExpandPaths" -> "Off"
+	"Strict" -> True
 };
 SyntaxInformation[FromTOON] = {"ArgumentsPattern" -> {_, OptionsPattern[]}};
 FromTOON::decodeerr = "`1`";
@@ -85,7 +73,7 @@ FromTOON::strreq = "String expected at position 1. Value: `1`";
 
 FromTOON[str_String, opts : OptionsPattern[]] :=
 	Module[
-		{fullOpts, indent, strict, expandPaths},
+		{fullOpts, indent, strict},
 
 		fullOpts = Association @ Merge[{Options[FromTOON], FilterRules[{opts}, Options[FromTOON]]}, Last];
 		
@@ -96,10 +84,6 @@ FromTOON[str_String, opts : OptionsPattern[]] :=
 		strict = fullOpts["Strict"];
 		If[!BooleanQ[strict],
 			Message[FromTOON::badopt, "Strict", strict]; Return @ $Failed];
-			
-		expandPaths = fullOpts["ExpandPaths"];
-		If[!MemberQ[{"Off", "On"}, expandPaths], (* Adjust allowed values based on your spec *)
-			Message[FromTOON::badopt, "ExpandPaths", expandPaths]; Return @ $Failed];
 			
 		decode[str, fullOpts]
 	]

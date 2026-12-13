@@ -26,20 +26,21 @@ normalise[value_] :=
 	Which[
 		value === Null, Null,
 		BooleanQ @ value || IntegerQ @ value || StringQ @ value, value,
-		value === 0., 0.,
+		value === 0. || value === -0., 0,
 		MatchQ[value, _Rational],
 			ToString@*normalise @ Numerator[value] <> slash <>
-				ToString@*normalise @ Denominator @ value,
-		MatchQ[value, _Real], If[2 value === value, Null, value],
+				ToString@*normalise @ Denominator[value],
+		MatchQ[value, _Real],
+			If[!NumericQ[value] || 2 value === value, Null, value],
 		MatchQ[value, _Complex], value,
 		DateObjectQ @ value, DateString[value, "ISODateTime"],
 		ListQ @ value, normalise /@ value,
 		(* Dataset -> list of associations *)
-		MatchQ[value, _Dataset], Normal @ value,
+		MatchQ[value, _Dataset], normalise @ Normal @ value,
 		(* Quantity -> quantity object *)
 		MatchQ[value, _Quantity], 
-			<|"Quantity" -> QuantityMagnitude[value],
-			"Unit" -> QuantityUnit[value]|>,
+			<|"Quantity" -> normalise @ QuantityMagnitude[value],
+			"Unit" -> normalise @ QuantityUnit[value]|>,
 		AssociationQ @ value, Association @
 			KeyValueMap[
 				#1 -> normalise[#2] &,
@@ -79,16 +80,14 @@ arrayObjectsQ[_] := False
 
 validUnquotedKeyQ[key_String] :=
 	key =!= emptyString && StringMatchQ[key,
-		RegularExpression[regexPatterns["validKey"]],
-		IgnoreCase -> True
-	]
+		RegularExpression[regexPatterns["validKey"]]]
 validUnquotedKeyQ[_] := False
 
 
-safeUnquotedQ[value_String, delimiter_: defaultDelimiter] :=
+safeUnquotedQ[value_String, delimiter_: defaultDelimiter, isRoot_: False] :=
 	Catch[
 		If[value === emptyString, Throw[False]];
-		If[value =!= StringTrim[value], Throw[False]];
+		If[StringStartsQ[value, space | tab] || StringEndsQ[value, space | tab], Throw[False]];
 		If[
 			MatchQ[value, literalNull | literalTrue | literalFalse],
 			Throw[False]
@@ -98,10 +97,11 @@ safeUnquotedQ[value_String, delimiter_: defaultDelimiter] :=
 			Throw[False]];
 		If[StringMatchQ[value, ___ ~~ RegularExpression[regexPatterns @ "structuralChars"] ~~ ___],
 			Throw[False]];
-		If[StringMatchQ[value, ___ ~~ RegularExpression[regexPatterns @ "controlChars"] ~~ ___],
+		If[AnyTrue[ToCharacterCode[value], 0 <= # <= 31 &],
 			Throw[False]];
 		If[StringContainsQ[value, delimiter], Throw[False]];
-		If[StringStartsQ[value, listItemMarker], Throw[False]];
+		If[StringStartsQ[value, listItemMarker] || StringStartsQ[value, commentMarker], Throw[False]];
+		If[isRoot && StringStartsQ[value, bomChar], Throw[False]];
 		Throw[True]]
 safeUnquotedQ[_, ___] := False
 
@@ -110,15 +110,22 @@ safeUnquotedQ[_, ___] := False
 (*Encoding strings:*)
 
 
-escapeString[str_] :=
-	doubleQuote <> StringReplace[
-		ToString @ str,
-		{backslash -> backslash <> backslash,
-		 doubleQuote -> backslash <> doubleQuote,
-		 newLine -> backslash <> "n",
-		 carriageReturn -> backslash <> "r",
-		 tab -> backslash <> "t"}
-	] <> doubleQuote
+escapeString[str_String] :=
+	Module[{codes},
+		codes = ToCharacterCode[str];
+		(* §3: Unpaired surrogates (U+D800..U+DFFF) are not representable in TOON *)
+		If[AnyTrue[codes, 16^^D800 <= # <= 16^^DFFF &],
+			Message[ToTOON::encodeerr, "String contains unpaired surrogate code point"];
+			Throw[$Failed]];
+		doubleQuote <> StringReplace[str, {
+			backslash -> backslash <> backslash,
+			doubleQuote -> backslash <> doubleQuote,
+			newLine -> backslash <> "n",
+			carriageReturn -> backslash <> "r",
+			tab -> backslash <> "t",
+			c : CharacterRange[FromCharacterCode[0], FromCharacterCode[31]] :>
+				"\\u" <> IntegerString[First[ToCharacterCode[c]], 16, 4]}] <> doubleQuote]
+escapeString[expr_] := escapeString[ToString[expr]]
 
 
 (* ::Text:: *)
@@ -140,29 +147,8 @@ encodeKeyValuePair[key_, value_, opts_, i_] :=
 		encodeValue[value, opts, i, key]]
 
 
-foldHead[expr_, depth_, rootKey_, forbiddenSuffixes_, opts_] :=
-	Module[
-		{keys = {}, cur = expr, d = depth, isSafe = Lookup[opts, "KeyFolding", "Off"] === "Safe", nextK, currentPath = emptyString},
-		
-		While[d > 0 && AssociationQ[cur] && Length[cur] == 1,
-			nextK = First @ Keys[cur];
-			If[isSafe,
-				(* skip if the key requires quotes *)
-				If[!validUnquotedKeyQ[nextK], Break[]];
-				
-				(* skip if the folded path collides with a forbidden suffix *)
-				currentPath = If[currentPath === emptyString, nextK, currentPath <> dot <> nextK];
-				If[MemberQ[forbiddenSuffixes, currentPath] || 
-					AnyTrue[forbiddenSuffixes, StringStartsQ[#, currentPath <> dot] &], 
-					Break[]]];
-			keys = Append[keys, nextK];
-			cur = First @ Values @ cur;
-			d--];
-		{keys, cur}]
-
-
 (* ::Text:: *)
-(*Arrays:*)
+(*Arrays & Tabular Detection:*)
 
 
 encodeHeader[key_, n_, opts_] :=
@@ -174,69 +160,67 @@ encodeHeader[key_, n_, opts_] :=
 				emptyString, d]] <> bracketClose <> colon
 
 
-encodeArrayContent[arr_, opts_, depth_] :=
-	Module[
-		{del = Lookup[opts, "Delimiter", defaultDelimiter],
-		 tabular},
-		
-		If[Length @ arr == 0, Return[]];
-		Which[
-			arrayArraysQ[arr],
-				Scan[If[AllTrue[#, primitiveQ],
-					With[
-						{vals = encodePrimitive[#, opts] & /@ #,
-						joined = StringRiffle[encodePrimitive[#, opts] & /@ #, del],
-						header = formatHeader[None, Length[#], None, del]},
-						
-						sowLine[listItemPrefix <> header <> If[joined != emptyString, space <> joined, emptyString], depth]],
-							encodeValue[#, opts, depth, None]] &, arr],
-			arrayObjectsQ[arr],
-				tabular = detectTabularHeader[arr, del];
-				If[tabular =!= None,
-					Scan[sowLine[StringRiffle[encodePrimitive[#[#2], opts] & @@@ 
-								Transpose[{ConstantArray[#, Length[tabular]], tabular}], del], depth] &,
-						arr],
-					Scan[encodeObjectAsListItem[#, opts, depth] &, arr]],
-			True,
-				Scan[Which[
-						primitiveQ @ #,
-							sowLine[listItemPrefix <> encodePrimitive[#, opts], depth],
-						objectQ @ #,
-							encodeObjectAsListItem[#, opts, depth],
-						arrayQ @ #,
-							encodeValue[#, opts, depth, None]] &,
-					arr]]]
-
-
-detectTabularHeader[arr_, delimiter_] :=
-	Module[
-		{firstKeys, firstKeySet},
-		
-		If[Length[arr] < 2, Return[None]];
-		If[arr === {}, Return[None]];
+(* §9.3: Recursively detect uniform primitive or nested-uniform object columns.
+   Returns a list of field specs (key_String or key_String -> subFieldSpecs_List),
+   or None if the array is not tabular-eligible. *)
+detectTabularHeader[arr_List, delimiter_: defaultDelimiter] :=
+	Module[{firstKeys, sortedKeys, specs, col, subSpec},
+		If[arr === {} || !AllTrue[arr, objectQ], Return[None]];
+		If[AnyTrue[arr, # === <||> &], Return[None]];
 		firstKeys = Keys @ First @ arr;
-		
-		Catch[Do[
-			If[Sort @ Keys[obj] =!= Sort @ firstKeys, Throw[None]];
-			If[!AllTrue[Values[obj], primitiveQ], Throw[None]],
-			{obj, Rest @ arr}];
-		Throw[firstKeys]]]
+		sortedKeys = Sort @ firstKeys;
+		If[AnyTrue[Rest @ arr, Sort @ Keys[#] =!= sortedKeys &], Return[None]];
+
+		specs = Table[
+			col = (#[k] &) /@ arr;
+			Which[
+				AllTrue[col, primitiveQ],
+					k,
+				AllTrue[col, objectQ] && !AnyTrue[col, # === <||> &],
+					subSpec = detectTabularHeader[col, delimiter];
+					If[subSpec === None, Return[None, Module]];
+					k -> subSpec,
+				True,
+					Return[None, Module]],
+			{k, firstKeys}];
+		specs]
+detectTabularHeader[_, ___] := None
 
 
-tabularArrayQ[arr_, delimiter_] :=
+tabularArrayQ[arr_, delimiter_: defaultDelimiter] :=
 	detectTabularHeader[arr, delimiter] =!= None
 
 
-formatHeader[key_, length_, fields_, delimiter_] :=
+(* §9.5: Keyed tabular detection for objects of >= 2 uniform non-empty objects. *)
+detectKeyedTabularHeader[obj_Association] :=
+	If[Length[obj] < 2, None, detectTabularHeader[Values[obj]]]
+detectKeyedTabularHeader[_] := None
+
+
+(* Format a single field spec (leaf or nested field group) using the active delimiter *)
+formatFieldSpec[k_String, delimiter_] := encodeKey[k]
+formatFieldSpec[Rule[k_String, subFields_List], delimiter_] :=
+	encodeKey[k] <> braceOpen <>
+		StringRiffle[formatFieldSpec[#, delimiter] & /@ subFields, delimiter] <>
+	braceClose
+
+
+(* Extract leaf primitive values in depth-first pre-order of the field specs *)
+extractTabularRow[obj_Association, fieldSpecs_List] :=
+	Join @@ (If[StringQ[#], {obj[#]}, extractTabularRow[obj[#[[1]]], #[[2]]]] & /@ fieldSpecs)
+
+
+formatHeader[key_, length_, fields_, delimiter_, keyed_: False] :=
 	Module[
 		{fieldsStr = emptyString, lengthStr},
 		
 		If[fields =!= None && fields =!= {},
-			fieldsStr = braceOpen <> StringRiffle[encodeKey /@ fields, delimiter] <> braceClose];
+			fieldsStr = braceOpen <> StringRiffle[formatFieldSpec[#, delimiter] & /@ fields, delimiter] <> braceClose];
 		
-		If[delimiter =!= defaultDelimiter,
-			lengthStr = bracketOpen <> ToString[length] <> delimiter <> bracketClose,
-			lengthStr = bracketOpen <> ToString[length] <> bracketClose];
+		lengthStr = bracketOpen <> ToString[length] <>
+			If[keyed, colon, emptyString] <>
+			If[delimiter =!= defaultDelimiter, delimiter, emptyString] <>
+			bracketClose;
 
 		If[key =!= None,
 			encodeKey[key] <> lengthStr <> fieldsStr <> colon,
