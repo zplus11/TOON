@@ -1,56 +1,106 @@
 (* ::Package:: *)
 
-PacletDirectoryLoad["D:/m/Taggar"]
-<<Taggar`TOON`
+(* Resolve directory whether run via Notebook or wolframscript CLI *)
+testDir = If[StringQ[$InputFileName] && $InputFileName =!= "",
+	DirectoryName[$InputFileName],
+	NotebookDirectory[]];
+pacletDir = DirectoryName[testDir];
+
+PacletDirectoryLoad[pacletDir];
+Needs["Taggar`TOON`"];
 
 
 (* ::Text:: *)
 (*Spec-compliance fixtures:*)
 
 
-ClearAll[normaliseOptions, test, runFixture];
+ClearAll[normaliseOptions, testEncode, testDecode, runFixture];
 
 
 normaliseOptions[opts_Association] :=
 	Association @ KeyValueMap[
 		Function[{k, v},
-			Switch[k, "indent", "Indent", "delimiter", "Delimiter",
-				"keyFolding", "KeyFolding", "flattenDepth", "FlattenDepth",
-				_, k] -> Switch[v, "safe", "Safe", "off", "Off", _, v]],
-			opts]
+			Switch[k,
+				"indentSize", "Indent",
+				"indent", "Indent",
+				"delimiter", "Delimiter",
+				"strict", "Strict",
+				_, k] -> v],
+		opts]
 
-test[test_, f_] := Module[{opts, rules, out, expected, pass},
-    opts = normaliseOptions @ Lookup[test, "options", <||>];
+
+testEncode[t_, f_] := Module[{opts, rules, out, expected, pass},
+	opts = normaliseOptions @ Lookup[t, "options", <||>];
 	rules = Sequence @@ Normal[opts];
-	out = f[test["input"], rules];
-    expected = test["expected"];
-    pass = StringTrim[out] === StringTrim[expected];
-
-    <|"Pass" -> pass, "Name" -> test["name"], "Expected" -> expected, "Received" -> out|>
+	If[TrueQ @ t["shouldError"],
+		out = Quiet @ Check[f[t["input"], rules], $Failed];
+		pass = (out === $Failed);
+		<|"Pass" -> pass, "Name" -> t["name"], "Input" -> t["input"], "Expected" -> "ERROR", "Received" -> out|>,
+		out = Quiet @ f[t["input"], rules];
+		expected = t["expected"];
+		pass = (out === expected);
+		<|"Pass" -> pass, "Name" -> t["name"], "Input" -> t["input"], "Expected" -> expected, "Received" -> out|>
+	]
 ]
 
-runFixture[fixture_, f_] := test[#, f] & /@ Import[fixture, "RawJSON"]["tests"]
+
+testDecode[t_, f_] := Module[{opts, rules, out, expected, pass},
+	opts = normaliseOptions @ Lookup[t, "options", <||>];
+	rules = Sequence @@ Normal[opts];
+	If[TrueQ @ t["shouldError"],
+		out = Quiet @ Check[f[t["input"], rules], $Failed];
+		pass = (out === $Failed);
+		<|"Pass" -> pass, "Name" -> t["name"], "Input" -> t["input"], "Expected" -> "ERROR", "Received" -> out|>,
+		out = Quiet @ f[t["input"], rules];
+		expected = t["expected"];
+		pass = (out === expected);
+		<|"Pass" -> pass, "Name" -> t["name"], "Input" -> t["input"], "Expected" -> expected, "Received" -> out|>
+	]
+]
 
 
-encode = FileNames[All, NotebookDirectory[] <> "fixtures/encode"];
-decode = FileNames[All, NotebookDirectory[] <> "fixtures/decode"];
+runFixture[fixture_, f_, runner_] :=
+	runner[#, f] & /@ Import[fixture, "RawJSON"]["tests"]
 
 
-res = Function[{fix}, runFixture[fix, ToTOON]] /@ encode // Flatten;
+encodeFiles = Sort @ FileNames["*.json", FileNameJoin[{testDir, "fixtures", "encode"}]];
+decodeFiles = Sort @ FileNames["*.json", FileNameJoin[{testDir, "fixtures", "decode"}]];
 
 
-res[[All, 1]] // Total
+resEncode = Flatten[runFixture[#, ToTOON, testEncode] & /@ encodeFiles];
+resDecode = Flatten[runFixture[#, FromTOON, testDecode] & /@ decodeFiles];
 
 
-Select[res, !#[[1]] &] // Dataset
+encPass = Count[resEncode, KeyValuePattern["Pass" -> True]];
+decPass = Count[resDecode, KeyValuePattern["Pass" -> True]];
+
+
+Print["Encode fixtures: ", encPass, "/", Length[resEncode]];
+Print["Decode fixtures: ", decPass, "/", Length[resDecode]];
+
+
+If[encPass < Length[resEncode],
+	Print["Failed encode tests:"];
+	Scan[Print["  - ", #["Name"], " | exp: ", InputForm[#["Expected"]], " | got: ", InputForm[#["Received"]]] &,
+		Select[resEncode, !#["Pass"] &]]];
+
+
+If[decPass < Length[resDecode],
+	Print["Failed decode tests:"];
+	Scan[Print["  - ", #["Name"], " | exp: ", InputForm[#["Expected"]], " | got: ", InputForm[#["Received"]]] &,
+		Select[resDecode, !#["Pass"] &]]];
 
 
 (* ::Text:: *)
-(*ToTOON:*)
+(*WL Unit Tests (.wlt):*)
 
 
-t = TestReport[NotebookDirectory[] <> "ToTOON.wlt"]
-TabView[Column /@ t["ResultsByOutcome"]]
+Do[
+	With[{report = TestReport[FileNameJoin[{testDir, wlt}]]},
+		Print[wlt, ": ", report["TestsSucceededCount"], "/", report["TestsSucceededCount"] + report["TestsFailedCount"]];
+		If[!report["AllTestsSucceeded"],
+			Print["  Failed indices: ", report["TestsFailedIndices"]]]],
+	{wlt, {"ToTOON.wlt", "FromTOON.wlt"}}];
 
 
 

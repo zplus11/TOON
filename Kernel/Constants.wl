@@ -23,10 +23,24 @@ listItemPrefix = "- ";
 (*Structural characters*)
 
 
+dot = ".";
 comma = ",";
 colon = ":";
 space = " ";
 pipe = "|";
+emptyString = "";
+emptyArrayLiteral = "[]";
+commentMarker = "#";
+plus = "+";
+slash = "/";
+bomChar = FromCharacterCode[16^^FEFF];
+
+
+(* ::Text:: *)
+(*Misc*)
+
+
+iota = "i";
 
 
 (* ::Text:: *)
@@ -72,25 +86,18 @@ defaultDelimiter = delimiters["comma"];
 defaultIndentation = 2;
 
 
-keyFolding = {"Off", "Safe"};
-defaultKeyFolding = "Off";
-
-
-defaultKeyFoldingDepth = Infinity;
-
-
 (* ::Text:: *)
-(*Regex patters*)
+(*Regex patterns*)
 
 
-regexPatterns =
-	<|"structuralChars" -> "[\\[\\]{}]",
-	  "controlChars" -> "[\\n\\r\\t]",
-	  "numeric" -> "^-?\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?$",
-	  "octal" -> "^0\\d+$",
-	  "validKey" -> "^[A-Z_][\\w.]*$",
-	  "headerLength" -> "^#?(\\d+)([|\\t])?$",
-	  "integer" -> "^-?\\d+$"|>;
+regexPatterns = <|
+	"structuralChars" -> "[\\[\\]{}]",
+	"controlChars" -> "[\\x00-\\x1f]",
+	"numeric" -> "^[+-]?[0-9]+(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?$",
+	"jsonNumber" -> "^-?(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?$",
+	"validKey" -> "^[A-Za-z_][A-Za-z0-9_.]*$",
+	"headerLength" -> "^(?:0|[1-9][0-9]*)$",
+	"integer" -> "^-?[0-9]+$"|>;
 
 
 (* ::Text:: *)
